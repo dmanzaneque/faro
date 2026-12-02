@@ -10,7 +10,7 @@
 
 ## Estado
 
-**Aceptado.** Es la primera decisión de faro y sirve de base para las siguientes.
+**Aceptado.** Es la primera decisión de faro y sirve de base para las siguientes. Se aceptó después de comprobar que los cinco principios se pueden verificar, revisando el código o mirándolo en Storybook (ver la tabla «Cómo se comprueba cada principio»).
 
 ## Contexto
 
@@ -67,54 +67,80 @@ En una app de salud, la información (dosis, fechas, resultados) tiene que leers
 
 ### Principios
 
-Cada principio se puede comprobar: se puede decir con un sí o un no si un cambio lo cumple.
+Cada principio dice qué se puede y qué no se puede hacer, y cómo se comprueba: **revisando el código** o **mirándolo en Storybook**. Con eso, cualquiera puede decir con un sí o un no si un cambio lo cumple.
 
 #### 1. Todo valor visual sale de un token
 
-Ningún componente ni pantalla escribe directamente un color de la paleta de Tailwind (`blue-600`, `gray-200`…), un valor entre corchetes (`max-w-[80%]`), un color hexadecimal ni un tamaño en píxeles. Se usan tokens con significado, por ejemplo «color principal», «borde» o «texto secundario».
+Los colores, radios, sombras, tamaños de texto y tamaños de icono de componentes y pantallas salen **solo del tema de faro**: los tokens con nombre definidos en `src/index.css`, dentro del bloque `@theme`. Por ejemplo, `bg-primary` o `text-muted`, nunca `bg-blue-600`. Los espaciados y anchos usan la escala de Tailwind (`p-4`, `gap-2`, `max-w-md`), que ya sale de un único token de espaciado (`--spacing`).
 
-**Cómo se comprueba:** en `src/components/` y `src/screens/` no aparece ningún nombre de color de la paleta de Tailwind con número (`red-500`, `blue-600`…), ningún `[…]` en las clases, ningún `#` de color y ningún `size={número}` en los iconos.
+En `src/components/` y `src/screens/` no puede aparecer:
+- ningún color de la paleta de Tailwind con número: `blue-600`, `gray-200`, `red-500`…;
+- ningún valor entre corchetes en las clases: `max-w-[80%]`, `w-[13px]`…;
+- ningún color escrito a mano: `#…`, `rgb(…)`, `hsl(…)` u `oklch(…)`;
+- ningún tamaño de icono escrito como número: `size={18}`. Los tamaños de icono salen de una lista común con nombre.
+
+**Cómo se comprueba:** revisando el código. Se buscan esos cuatro casos en `src/components/` y `src/screens/`. Si aparece alguno, no se cumple.
 
 #### 2. Las pantallas solo se montan con componentes de faro
 
-Una pantalla de `src/screens/` no copia los estilos de un componente ni crea uno propio dentro. Si hace falta una pieza que no existe (una burbuja de mensaje, un estado vacío…), primero se crea en `src/components/` y después se usa.
+Una pantalla de `src/screens/` solo **coloca** componentes de `src/components/`. Puede usar etiquetas HTML para colocarlos (`div`, `section`, `form`, `ol`…), pero esas etiquetas solo pueden llevar clases de colocación: `flex`, `grid`, `gap-*`, `p-*`, `m-*`, `w-*`, `h-*`, `max-w-*`, `min-h-*`, `overflow-*` y similares. Todo lo que se ve (colores, bordes, radios, sombras, tamaños y grosores de texto) lo ponen los componentes.
 
-**Cómo se comprueba:** en `src/screens/` no hay funciones que pinten interfaz aparte de la propia pantalla. La pantalla solo coloca y combina componentes importados de `src/components/`.
+Si hace falta una pieza que no existe (una burbuja de mensaje, un estado vacío, una cabecera…), primero se crea en `src/components/`, con su historia, y después se usa.
+
+**Cómo se comprueba:** revisando el código de cada archivo de `src/screens/`:
+- solo hay una función que pinta interfaz: la pantalla que se exporta por defecto;
+- ninguna etiqueta HTML lleva clases de `bg-*`, `text-*` (color o tamaño), `font-*`, `border*`, `rounded-*` ni `shadow-*`.
 
 #### 3. Los mismos nombres de props en todos los componentes
 
 Todos los componentes usan los mismos nombres para lo mismo:
-- `variant` para el aspecto;
-- `size` para el tamaño;
-- `onClick` para las acciones;
-- `children` para el contenido;
-- `iconLeft` / `iconRight` para los iconos.
 
-**Cómo se comprueba:** ningún componente tiene props con otro nombre para esas funciones, como `icon`, `onPick`, `author` o `type` para el aspecto.
+| Para qué | Nombre | Prohibido usar en su lugar |
+| --- | --- | --- |
+| El aspecto | `variant` | `kind`, `type`, `color`, `appearance`, `tone`, `author`… |
+| El tamaño | `size` | `scale`, `dimension`, `big` / `small`… |
+| Una acción al pulsar | `onClick`, que recibe el evento | `onPick`, `onPress`, `onSelect`, `onTap`… |
+| El contenido principal | `children` | `text`, `message`, `content`, `label` (cuando es el contenido)… |
+| Un icono | `iconLeft` / `iconRight` | `icon`, `iconPosition`, `leadingIcon`… |
+
+**Cómo se comprueba:** revisando el código. En el tipo de props de cada componente (`ButtonProps`, `BadgeProps`… en `src/components/*.tsx`) no aparece ningún nombre de la columna «Prohibido».
 
 #### 4. Todo componente tiene su historia y su fila
 
-Cada componente de `src/components/` tiene:
-- un archivo `.stories.tsx` en Storybook, con todas sus variantes, tamaños y estados;
-- su fila en `docs/componentes.md`.
+Cada componente de `src/components/` tiene un archivo `.stories.tsx` en el que aparece, al menos en una historia:
+- **cada valor** de `variant` y de `size`;
+- **cada estado**: cada prop de sí/no (`disabled`, `fullWidth`…) puesta a sí, y el estado de error si lo tiene.
+
+Además, tiene su fila con ✅ en la columna Storybook de `docs/componentes.md`.
 
 **Cómo se comprueba:**
-- hay tantos archivos `.stories.tsx` como componentes en `src/components/`;
-- cada variante y cada tamaño aparecen al menos en una historia;
-- cada componente tiene ✅ en la columna Storybook de `docs/componentes.md`.
+- **en Storybook:** se abre el componente en el menú lateral y se ve cada variante, cada tamaño y cada estado en alguna de sus historias;
+- **revisando el código:** hay un `.stories.tsx` por cada componente y una fila con ✅ en `docs/componentes.md`.
 
 #### 5. Accesibilidad AA en todos los componentes
 
-Todos los componentes cumplen **WCAG 2.2 nivel AA**:
-- el **texto** tiene un contraste de al menos 4,5:1 con su fondo (3:1 si es texto grande o un borde que indica un control);
-- todo lo que se puede pulsar tiene un **foco visible** al moverse con el teclado;
-- todo lo que se puede pulsar mide al menos **24 × 24 px**;
-- los **iconos decorativos** se ocultan a los lectores de pantalla y los campos tienen un **título** que lee el lector de pantalla.
+Todos los componentes cumplen **WCAG 2.2 nivel AA**, concretado en cuatro reglas:
+
+1. **Contraste.** Cada pareja de color de texto y fondo que se usa está en el tema de faro con su contraste anotado al lado: al menos 4,5:1 para texto normal, y 3:1 para texto grande y para los bordes de los controles. Los componentes solo usan parejas anotadas.
+2. **Foco visible.** Todo lo que se puede pulsar muestra un contorno al llegar a él con la tecla Tab.
+3. **Tamaño mínimo.** Todo lo que se puede pulsar mide al menos 24 × 24 px.
+4. **Lectores de pantalla.** Los iconos decorativos llevan `aria-hidden="true"` y todo campo de texto tiene `label` o `aria-label`.
 
 **Cómo se comprueba:**
-- se mide el contraste de cada variante en Storybook;
-- se recorre cada historia con la tecla Tab y se ve el foco;
-- se mide el alto y el ancho de cada elemento que se puede pulsar.
+- **Contraste**, revisando el código: cada clase de color de texto y fondo de un componente forma una pareja anotada en el tema, con un contraste igual o mayor que el mínimo.
+- **Foco visible**, en Storybook: se abre cada historia, se pulsa Tab y se ve el contorno en cada elemento que se puede pulsar.
+- **Tamaño mínimo**, en Storybook: con la herramienta de medir (el icono de la regla, «Measure», en la barra de arriba), cada elemento que se puede pulsar mide 24 px o más de alto y de ancho.
+- **Lectores de pantalla**, revisando el código: cada icono tiene `aria-hidden="true"` y cada campo tiene `label` o `aria-label`.
+
+### Cómo se comprueba cada principio
+
+| # | Principio | Revisando el código | Mirándolo en Storybook |
+| --- | --- | --- | --- |
+| 1 | Todo valor visual sale de un token | ✅ No hay colores de la paleta con número, valores entre corchetes, colores escritos a mano ni tamaños de icono como número en `src/components/` ni en `src/screens/` | — |
+| 2 | Las pantallas solo se montan con componentes de faro | ✅ En `src/screens/`, una sola función que pinta interfaz por archivo, y las etiquetas HTML solo llevan clases de colocación | — |
+| 3 | Los mismos nombres de props en todos los componentes | ✅ Ningún tipo de props usa un nombre de la columna «Prohibido» | — |
+| 4 | Todo componente tiene su historia y su fila | ✅ Un `.stories.tsx` por componente y su fila con ✅ en `docs/componentes.md` | ✅ Cada variante, tamaño y estado aparece en alguna historia |
+| 5 | Accesibilidad AA en todos los componentes | ✅ Parejas de color con contraste anotado; iconos con `aria-hidden="true"`; campos con `label` o `aria-label` | ✅ Foco visible con Tab; 24 × 24 px como mínimo, medido con «Measure» |
 
 ## Consecuencias
 
@@ -136,7 +162,7 @@ Todos los componentes cumplen **WCAG 2.2 nivel AA**:
 
 ### Próximos pasos
 
-1. **ADR-002:** tokens de marca, con el color de marca, la tipografía y los nombres de los tokens.
+1. **ADR-002:** tokens de marca, con el color de marca, la tipografía y los nombres de los tokens. Definirá el bloque `@theme` de `src/index.css`, la lista de tamaños de icono y las parejas de texto y fondo con su contraste anotado, que necesitan los principios 1 y 5.
 2. Pasar Button, Input, Card y Badge a tokens y a los nombres comunes de props.
 3. Crear los componentes que faltan, con sus historias y sus filas en `docs/componentes.md`.
 4. Volver a hacer la pantalla del asistente siguiendo las reglas y compararla con la rama `antes`.

@@ -224,3 +224,57 @@ Lo que sí hay son **colores de la paleta de Tailwind escritos directamente** en
 - **Los tamaños `md` de Button e Input miden lo mismo (40 px)** para que encajen en la misma fila. Lo mismo pasa con `sm` (32 px) y `lg` (48 px).
 - **Los iconos se pasan como componente, no como elemento**: `iconLeft={IconPlus}`, no `iconLeft={<IconPlus />}`. El tamaño lo decide cada componente.
 - **Todos los componentes se pueden importar desde un solo sitio**: `import { Button, Input, Card, Badge } from './components'` (`src/components/index.ts`). Los tipos (`ButtonVariant`, `BadgeSize`…) también se exportan desde ahí.
+
+---
+
+## 5. Prueba sin reglas
+
+Revisión de `src/screens/antes.tsx`, la pantalla del asistente, tal y como está en `main` (commit `9823c50`). Se hizo **sin reglas de diseño**: solo con los componentes que había y con la paleta de Tailwind. Esta sección recoge lo que ha salido mal, para que las reglas que escribamos lo eviten. La pantalla **no se ha cambiado**.
+
+### 5.1 Valores escritos a mano
+
+| Archivo | Línea | Valor | Qué pasa |
+| --- | --- | --- | --- |
+| `src/screens/antes.tsx` | 37 | `max-w-[80%]` | Es el **único valor «a medida» (entre corchetes) de todo el proyecto**. Ningún componente lo usa. |
+| `src/screens/antes.tsx` | 37 | `rounded-2xl` (16 px) | Radio nuevo. Los componentes solo usan `rounded-full`, `rounded-xl` y `rounded-lg`. |
+| `src/screens/antes.tsx` | 38 | `rounded-br-sm`, `rounded-bl-sm` (4 px) | Otro radio nuevo, solo en una esquina, para el «pico» de la burbuja. |
+| `src/screens/antes.tsx` | 37 | `px-4 py-2.5` | Relleno de la burbuja que no coincide con el de ningún componente: Badge `md` usa `px-3 py-1.5` y Button `md` usa `px-5`. |
+| `src/screens/antes.tsx` | 38 | `bg-blue-600 text-white` | Mismo color que el botón `primary` (`Button.tsx:34`), copiado a mano. Si cambia el color principal, la burbuja se quedará con el antiguo. |
+| `src/screens/antes.tsx` | 38 | `bg-gray-100 text-gray-900` | Fondo gris de la burbuja del asistente. Es el mismo fondo que la etiqueta `neutral` (`Badge.tsx:23`), pero con otro color de texto (`gray-900` en vez de `gray-700`). |
+| `src/screens/antes.tsx` | 98 | `border-gray-200` | Línea bajo la cabecera, copiada del borde de Card (`Card.tsx:20`). |
+| `src/screens/antes.tsx` | 100 | `bg-blue-50 text-blue-600` | Colores del círculo del icono, copiados del cuadradito de Card (`Card.tsx:48`). |
+| `src/screens/antes.tsx` | 101 | `size={22}` | Tamaño de icono en píxeles, copiado de Card (`Card.tsx:49`). |
+| `src/screens/antes.tsx` | 104 | `text-lg font-semibold` | Estilo del título copiado de Card (`Card.tsx:53`). |
+| `src/screens/antes.tsx` | 105 | `text-gray-500` | Subtítulo en `gray-500`. Card usa `gray-600` para lo mismo (`Card.tsx:54`), así que no coinciden. |
+| `src/screens/antes.tsx` | 130 | `border-gray-200 bg-white` | Línea y fondo de la barra de escritura, copiados a mano. |
+| `src/screens/antes.tsx` | 50, 97, 98, 119, 130 | `p-6`, `max-w-3xl`, `px-4 py-3`, `gap-3 p-4`, `gap-2 px-4 py-3` | Márgenes y anchos de la pantalla elegidos a ojo, sin una escala de maquetación común. |
+
+### 5.2 Componentes copiados en vez de usados
+
+| Archivo | Líneas | Qué se ha copiado | De dónde | Qué ha cambiado en la copia |
+| --- | --- | --- | --- | --- |
+| `src/screens/antes.tsx` | 98–107 | La cabecera: icono en un recuadro de color, título y subtítulo | La cabecera de Card (`Card.tsx:46–56`) | El recuadro pasa a ser redondo (`rounded-full` en vez de `rounded-lg`), el subtítulo es más claro (`gray-500` en vez de `gray-600`) y el título es `<h1>` en vez de `<h3>`. Son dos versiones del mismo bloque que ya no coinciden. |
+| `src/screens/antes.tsx` | 31–46 | La burbuja de mensaje (`MessageBubble`) | Ningún componente: no existe | Se ha creado dentro de la pantalla, con los colores del botón `primary` y de la etiqueta `neutral` copiados a mano. Debería ser un componente de `src/components/` con su historia en Storybook. |
+| `src/screens/antes.tsx` | 48–67 | El estado vacío (`EmptyState`) | Ningún componente: no existe | Se ha hecho con una Card y `className="max-w-md text-center"` (línea 52). El `text-center` pelea con la forma de Card: el icono queda a la izquierda y el texto centrado al lado, y se ve descolocado. |
+| `src/screens/antes.tsx` | 128–143 | La barra para escribir: campo y botón de enviar | Ningún componente: no existe | Se ha montado juntando Input y Button. Funciona porque los dos miden 40 px en `md`, pero el borde, el fondo y los márgenes (línea 130) están escritos a mano. |
+
+### 5.3 Nombres distintos de los de los componentes
+
+| Archivo | Línea | Nombre en la pantalla | Nombre en los componentes | Qué pasa |
+| --- | --- | --- | --- | --- |
+| `src/screens/antes.tsx` | 48, 117 | `onPick` | `onClick` | El estado vacío avisa de la sugerencia elegida con `onPick`, mientras que Badge y Button usan `onClick`. |
+| `src/screens/antes.tsx` | 17, 32 | `author: 'user' \| 'assistant'` y `fromUser` | `variant` | La burbuja decide su aspecto con `author` y un sí/no (`fromUser`). Los componentes usan siempre `variant`. |
+| `src/screens/antes.tsx` | 31 | `message` (un objeto) | `children` | La burbuja recibe el texto dentro de un objeto `message`. Los componentes reciben el texto como contenido (`children`). |
+| `src/screens/antes.tsx` | 59 | `variant="info"` en las sugerencias | `info` = «dato informativo» | Las sugerencias no son información, son acciones. Se ha usado `info` porque Badge no tiene una variante para acciones o para el color de marca. |
+| `src/screens/antes.tsx` | 109 | `variant="ghost"` en «Vaciar», con icono de papelera | `danger` para borrar | Las historias de Button usan `danger` para «Borrar». Aquí una acción que borra la conversación usa `ghost`, así que no hay una norma clara de cuándo usar cada una. |
+| `src/screens/antes.tsx` | 134 | `aria-label` | `label` | Input tiene `label`, pero se ha usado `aria-label` para que el título no se vea. Input no tiene una opción para un título solo para lectores de pantalla, y por eso se ha esquivado su prop. |
+| `src/screens/antes.tsx` | 104, 54 | `<h1>` en la cabecera y `title` de Card (`<h3>`) en el estado vacío | — | Se pasa de `<h1>` a `<h3>` sin `<h2>`, porque Card no deja elegir el nivel del título (ver sección 4). |
+| `src/screens/antes.tsx` | 13, 69 | Archivo `antes.tsx`, título «Asistente (antes)», función `AssistantScreen` | — | La misma pantalla tiene tres nombres distintos, y la función está en inglés mientras que el archivo y el título están en español. |
+
+### 5.4 Conclusiones para las reglas
+
+1. **Faltan componentes**: burbuja de mensaje, estado vacío, cabecera de pantalla y barra de escritura. Sin ellos, cada pantalla los vuelve a inventar.
+2. **Faltan tokens con significado** (color de marca, superficie, borde, texto secundario). Sin ellos, las pantallas copian `blue-600`, `gray-200` o `gray-500` a mano, y las copias ya no coinciden entre sí (`gray-500` frente a `gray-600`).
+3. **Falta una escala de radios y de maquetación**: han aparecido `rounded-2xl`, `rounded-*-sm` y `max-w-[80%]`, que no usa nadie más.
+4. **Faltan normas de nombres**: `variant` para el aspecto, `onClick` para las acciones, `children` para el contenido, y qué variante usar en cada caso (por ejemplo, `danger` para borrar).
+5. **A los componentes les faltan opciones** que han obligado a esquivarlos: un título oculto en Input, el nivel del título en Card y una variante de acción en Badge.

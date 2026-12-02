@@ -1,184 +1,91 @@
-import type { ReactNode } from 'react'
-import {
-  IconCalendar,
-  IconChartBar,
-  IconDental,
-  IconEye,
-  IconHeartbeat,
-  IconMicrophone,
-  IconPill,
-  IconStethoscope,
-} from '@tabler/icons-react'
+import { useSyncExternalStore } from 'react'
+import type { ComponentType } from 'react'
+import TailwindPage from './pages/Tailwind'
 
-// Todos los valores de esta página son los que Tailwind trae por defecto.
-// Todavía no son los de faro: sirven de referencia mientras definimos los nuestros.
+/*
+  Índice de la app: un menú arriba y, debajo, la página o pantalla elegida.
 
-const colors = [
-  'red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal',
-  'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink',
-  'rose', 'slate', 'gray', 'zinc', 'neutral', 'stone', 'mauve', 'olive',
-  'mist', 'taupe',
-]
+  Cada archivo de src/screens/ aparece solo en el menú, con su propia dirección:
+  src/screens/antes.tsx  →  http://localhost:3000/#/antes
+  Para añadir una pantalla nueva basta con crear el archivo; no hay que tocar este.
+*/
 
-const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+type Route = {
+  path: string
+  label: string
+  Component: ComponentType
+}
 
-const spacing = [
-  { name: '0', className: 'w-0' },
-  { name: 'px', className: 'w-px' },
-  { name: '0.5', className: 'w-0.5' },
-  { name: '1', className: 'w-1' },
-  { name: '1.5', className: 'w-1.5' },
-  { name: '2', className: 'w-2' },
-  { name: '2.5', className: 'w-2.5' },
-  { name: '3', className: 'w-3' },
-  { name: '3.5', className: 'w-3.5' },
-  { name: '4', className: 'w-4' },
-  { name: '5', className: 'w-5' },
-  { name: '6', className: 'w-6' },
-  { name: '7', className: 'w-7' },
-  { name: '8', className: 'w-8' },
-  { name: '9', className: 'w-9' },
-  { name: '10', className: 'w-10' },
-  { name: '11', className: 'w-11' },
-  { name: '12', className: 'w-12' },
-  { name: '14', className: 'w-14' },
-  { name: '16', className: 'w-16' },
-  { name: '20', className: 'w-20' },
-  { name: '24', className: 'w-24' },
-  { name: '28', className: 'w-28' },
-  { name: '32', className: 'w-32' },
-  { name: '36', className: 'w-36' },
-  { name: '40', className: 'w-40' },
-  { name: '44', className: 'w-44' },
-  { name: '48', className: 'w-48' },
-  { name: '52', className: 'w-52' },
-  { name: '56', className: 'w-56' },
-  { name: '60', className: 'w-60' },
-  { name: '64', className: 'w-64' },
-  { name: '72', className: 'w-72' },
-  { name: '80', className: 'w-80' },
-  { name: '96', className: 'w-96' },
-]
+const screenModules = import.meta.glob<{ default: ComponentType; title?: string }>(
+  './screens/*.tsx',
+  { eager: true },
+)
 
-const radii = [
-  { name: 'rounded-none', className: 'rounded-none' },
-  { name: 'rounded-xs', className: 'rounded-xs' },
-  { name: 'rounded-sm', className: 'rounded-sm' },
-  { name: 'rounded-md', className: 'rounded-md' },
-  { name: 'rounded-lg', className: 'rounded-lg' },
-  { name: 'rounded-xl', className: 'rounded-xl' },
-  { name: 'rounded-2xl', className: 'rounded-2xl' },
-  { name: 'rounded-3xl', className: 'rounded-3xl' },
-  { name: 'rounded-4xl', className: 'rounded-4xl' },
-  { name: 'rounded-full', className: 'rounded-full' },
-]
+const screens: Route[] = Object.entries(screenModules)
+  .map(([file, module]) => {
+    const name = file.replace('./screens/', '').replace('.tsx', '')
+    return { path: name, label: module.title ?? name, Component: module.default }
+  })
+  .sort((a, b) => a.path.localeCompare(b.path))
 
-const textSizes = [
-  { name: 'text-xs', className: 'text-xs' },
-  { name: 'text-sm', className: 'text-sm' },
-  { name: 'text-base', className: 'text-base' },
-  { name: 'text-lg', className: 'text-lg' },
-  { name: 'text-xl', className: 'text-xl' },
-  { name: 'text-2xl', className: 'text-2xl' },
-  { name: 'text-3xl', className: 'text-3xl' },
-  { name: 'text-4xl', className: 'text-4xl' },
-  { name: 'text-5xl', className: 'text-5xl' },
-  { name: 'text-6xl', className: 'text-6xl' },
-  { name: 'text-7xl', className: 'text-7xl' },
-  { name: 'text-8xl', className: 'text-8xl' },
-  { name: 'text-9xl', className: 'text-9xl' },
-]
+const tailwindRoute: Route = { path: 'tailwind', label: 'Tailwind', Component: TailwindPage }
+const routes: Route[] = [tailwindRoute, ...screens]
 
-const icons = [
-  { name: 'IconPill', Icon: IconPill },
-  { name: 'IconHeartbeat', Icon: IconHeartbeat },
-  { name: 'IconCalendar', Icon: IconCalendar },
-  { name: 'IconStethoscope', Icon: IconStethoscope },
-  { name: 'IconEye', Icon: IconEye },
-  { name: 'IconDental', Icon: IconDental },
-  { name: 'IconMicrophone', Icon: IconMicrophone },
-  { name: 'IconChartBar', Icon: IconChartBar },
-]
+function subscribe(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+/** Devuelve la parte de la dirección que va detrás de «#/», por ejemplo «antes». */
+function useHashPath() {
+  return useSyncExternalStore(subscribe, () => window.location.hash.replace(/^#\/?/, ''))
+}
+
+function NotFound({ path }: { path: string }) {
   return (
-    <section className="mt-12">
-      <h2 className="mb-4 text-2xl font-semibold">{title}</h2>
-      {children}
-    </section>
+    <div className="mx-auto max-w-xl p-8 text-gray-700">
+      <h1 className="text-2xl font-semibold text-gray-900">Página no encontrada</h1>
+      <p className="mt-2">
+        No hay ninguna pantalla en <code>#/{path}</code>. Elige una en el menú de arriba.
+      </p>
+    </div>
   )
 }
 
 function App() {
+  const path = useHashPath()
+  // Sin dirección (http://localhost:3000/) se abre la página Tailwind.
+  const current = path === '' ? tailwindRoute : routes.find((route) => route.path === path)
+
   return (
-    <main className="mx-auto max-w-6xl p-8 text-gray-900">
-      <h1 className="text-4xl font-bold">Tailwind</h1>
-      <p className="mt-2 text-gray-600">
-        Valores que Tailwind trae por defecto. Todavía no son los de faro.
-      </p>
-
-      <Section title="Paleta de color">
-        <div className="space-y-2">
-          {colors.map((color) => (
-            <div key={color} className="flex items-center gap-4">
-              <span className="w-20 shrink-0 text-sm font-medium">{color}</span>
-              <div className="grid flex-1 grid-cols-11 gap-1">
-                {shades.map((shade) => (
-                  <div key={shade} className="text-center">
-                    <div className={`h-10 rounded-md bg-${color}-${shade}`} />
-                    <span className="text-xs text-gray-500">{shade}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Espaciado">
-        <div className="space-y-1">
-          {spacing.map(({ name, className }) => (
-            <div key={name} className="flex items-center gap-4">
-              <span className="w-12 shrink-0 text-sm font-medium">{name}</span>
-              <div className={`h-4 bg-sky-500 ${className}`} />
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Radios">
-        <div className="flex flex-wrap gap-6">
-          {radii.map(({ name, className }) => (
-            <div key={name} className="text-center">
-              <div className={`size-20 bg-sky-500 ${className}`} />
-              <span className="mt-2 block text-xs text-gray-500">{name}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Tamaños de texto">
-        <div className="space-y-3">
-          {textSizes.map(({ name, className }) => (
-            <div key={name} className="flex items-baseline gap-4">
-              <span className="w-20 shrink-0 text-sm text-gray-500">{name}</span>
-              <span className={`truncate ${className}`}>Faro salud</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section title="Iconos (Tabler Icons)">
-        <div className="grid grid-cols-4 gap-6 sm:grid-cols-8">
-          {icons.map(({ name, Icon }) => (
-            <div key={name} className="flex flex-col items-center gap-2">
-              <Icon size={32} stroke={1.5} />
-              <span className="text-xs text-gray-500">{name}</span>
-            </div>
-          ))}
-        </div>
-      </Section>
-    </main>
+    <div className="flex h-dvh flex-col bg-white text-gray-900">
+      <nav aria-label="Pantallas" className="shrink-0 border-b border-gray-200 bg-white">
+        <ul className="flex flex-wrap items-center gap-1 px-4 py-2">
+          <li className="mr-3 text-sm font-semibold">faro</li>
+          {routes.map((route) => {
+            const active = route === current
+            return (
+              <li key={route.path}>
+                <a
+                  href={`#/${route.path}`}
+                  aria-current={active ? 'page' : undefined}
+                  className={[
+                    'inline-flex rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
+                    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
+                    active ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-100',
+                  ].join(' ')}
+                >
+                  {route.label}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+      <main className="min-h-0 flex-1 overflow-y-auto">
+        {current ? <current.Component /> : <NotFound path={path} />}
+      </main>
+    </div>
   )
 }
 

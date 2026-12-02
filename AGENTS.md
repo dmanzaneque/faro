@@ -21,3 +21,4 @@ faro reúne los fundamentos visuales, los componentes y las pautas con los que s
 - **Siempre en una rama con PR**: nunca se sube nada directamente a `main`. Cada cambio va en su propia rama y llega a `main` mediante una pull request.
 - **Sin jerga**: explica los cambios con palabras sencillas, de forma que los entienda alguien que no programa. Si un término técnico es imprescindible, explícalo.
 - **`package.json` y `package-lock.json` van juntos**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
+- **Cada pantalla vive en `src/screens/`**: un archivo por pantalla, que exporta la pantalla por defecto y, si quiere, un `title` para el menú. Aparece sola en el menú de `src/App.tsx` con su propia dirección: `src/screens/antes.tsx` se abre en `http://localhost:3000/#/antes`. No hace falta tocar `App.tsx` para añadir una pantalla.

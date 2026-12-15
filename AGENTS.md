@@ -22,3 +22,14 @@ faro reúne los fundamentos visuales, los componentes y las pautas con los que s
 - **Sin jerga**: explica los cambios con palabras sencillas, de forma que los entienda alguien que no programa. Si un término técnico es imprescindible, explícalo.
 - **`package.json` y `package-lock.json` van juntos**: si cambias `package.json`, actualiza `package-lock.json` en la misma PR.
 - **Cada pantalla vive en `src/screens/`**: un archivo por pantalla, que exporta la pantalla por defecto y, si quiere, un `title` para el menú. Aparece sola en el menú de `src/App.tsx` con su propia dirección: `src/screens/antes.tsx` se abre en `http://localhost:3000/#/antes`. No hace falta tocar `App.tsx` para añadir una pantalla.
+
+## Decisiones
+
+- **Las decisiones del design system viven en `docs/adr/`**: cada una es un ADR (un documento corto que explica qué se decidió y por qué), numerado en orden.
+- **Se leen antes de proponer cualquier cambio** que afecte al alcance o a los principios del design system.
+- **Nunca se contradicen sin escribir un ADR nuevo**: si un cambio choca con una decisión anterior, primero se escribe un ADR que la sustituya o la matice, y después se hace el cambio.
+- **Cada ADR nuevo se apunta en esta lista en la misma PR** que lo crea:
+
+| ADR | Tema | Estado |
+| --- | --- | --- |
+| [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |

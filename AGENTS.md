@@ -33,3 +33,4 @@ faro reúne los fundamentos visuales, los componentes y las pautas con los que s
 | ADR | Tema | Estado |
 | --- | --- | --- |
 | [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |
+| [ADR-002](docs/adr/002-tokens.md) | Tokens: origen, estructura y marca | Aceptado |

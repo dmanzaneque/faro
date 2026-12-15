@@ -2,49 +2,24 @@
 // No guarda ningún valor: lee tokens/tokens.json y lo dibuja.
 // Los estilos que dependen de un token van en `style`, porque el valor sale del archivo.
 import type { CSSProperties, ReactNode } from 'react'
-import raw from '../../tokens/tokens.json?raw'
+import {
+  type Color,
+  type Dimension,
+  type Token,
+  cssColor,
+  dim,
+  esAlias,
+  entries as todos,
+  primitivos as entries,
+  px,
+  textoSobre as textoColor,
+  tokens,
+} from './tokens'
 
-type Dimension = { value: number; unit: string }
-type Color = { colorSpace: string; components: number[]; alpha?: number; hex?: string }
-type Token<V> = { $value: V; $description?: string }
-type Group<V> = Record<string, Token<V> | string>
-
-const tokens = JSON.parse(raw) as Record<string, Record<string, unknown>>
-
-const esNumero = (k: string) => /^\d+$/.test(k)
-
-/**
- * Los tokens de un grupo, sin las claves que empiezan por $ ($type, $description).
- * Los nombres numéricos se ordenan de menor a mayor («050» va entre «0» y «100»),
- * porque el navegador cambia su orden al leer el archivo.
- */
-function entries<V>(group: unknown): [string, Token<V>][] {
-  return Object.entries(group as Group<V>)
-    .filter((e): e is [string, Token<V>] => !e[0].startsWith('$'))
-    .sort(([a], [b]) => (esNumero(a) && esNumero(b) ? Number(a) - Number(b) : esNumero(b) ? 1 : esNumero(a) ? -1 : 0))
-}
-
-function dim(v: Dimension) {
-  return `${v.value}${v.unit}`
-}
-
-function px(v: Dimension) {
-  return v.unit === 'rem' ? v.value * 16 : v.value
-}
-
-function cssColor(c: Color) {
-  const alpha = c.alpha !== undefined ? ` / ${c.alpha}` : ''
-  if (c.colorSpace === 'oklch') {
-    const [l, ch, h] = c.components
-    return `oklch(${l} ${ch} ${h}${alpha})`
-  }
-  const [r, g, b] = c.components.map((x) => Math.round(x * 255))
-  return `rgb(${r} ${g} ${b}${alpha})`
-}
-
-function textoColor(c: Color) {
-  return c.colorSpace === 'oklch' && c.components[0] < 0.65 ? 'white' : 'black'
-}
+/** Las paletas de color: los grupos de color cuyos tokens son valores, no alias. */
+const paletas = todos<unknown>(tokens.color)
+  .map(([k]) => k)
+  .filter((k) => entries(tokens.color[k]).length > 0 && !esAlias(Object.values(tokens.color[k] as object)[0]))
 
 const sans = (entries<string[]>(tokens['font-family']).find(([k]) => k === 'sans')?.[1].$value ?? []).join(', ')
 
@@ -69,7 +44,7 @@ function Valor({ children }: { children: ReactNode }) {
 function Colores() {
   return (
     <Seccion titulo="Color" nota="Gris slate, rojo, naranja y verde copiados de Tailwind; faro es la escala de la marca, construida a partir de #7C3AED (paso 600).">
-      {entries<unknown>(tokens.color).map(([paleta]) => (
+      {paletas.map((paleta) => (
         <div key={paleta} className="mb-6">
           <h3 className="mb-2 text-sm font-semibold text-slate-700">color.{paleta}</h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">

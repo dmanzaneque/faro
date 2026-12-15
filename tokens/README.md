@@ -12,7 +12,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 
 | Nivel | Qué guarda | Ejemplo | Apunta a |
 | --- | --- | --- | --- |
-| **primitive** | Los valores de verdad: cada color, cada medida y cada tamaño de letra disponible. No dicen para qué sirven. | `color.blue.600`, `spacing.200`, `radius.full` | Nada: es el único nivel con valores escritos a mano. |
+| **primitive** | Los valores de verdad: cada color, cada medida y cada tamaño de letra disponible. No dicen para qué sirven. | `color.blue.600`, `spacing.200`, `radius.pill` | Nada: es el único nivel con valores escritos a mano. |
 | **semantic** | Para qué se usa cada valor. Es el nivel que usan las pantallas. | `color.background.brand`, `space.sm`, `radius.full` | Solo a **primitive**. |
 | **component** | Las decisiones de un componente concreto. | `button.primary.background.hover` | Solo a **semantic**. |
 

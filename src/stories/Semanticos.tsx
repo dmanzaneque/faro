@@ -1,4 +1,4 @@
-// Página de Storybook «Fundamentos/Semánticos».
+// Secciones de los tokens semantic para las páginas de Fundamentos de Storybook (src/stories/fundamentos/).
 // No guarda ningún valor: lee tokens/tokens.json, sigue cada alias hasta su primitivo y lo dibuja.
 // Los estilos que dependen de un token van en `style`, porque el valor sale del archivo.
 import type { CSSProperties, ReactNode } from 'react'
@@ -9,6 +9,7 @@ import {
   type Shadow,
   type Token,
   aplanar,
+  clases,
   contraste,
   cssColor,
   dim,
@@ -26,7 +27,7 @@ const sans = resolver<string[]>(token('font-family.sans').$value).join(', ')
 function Seccion({ titulo, nota, children }: { titulo: string; nota?: ReactNode; children: ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="mb-1 text-2xl font-semibold text-slate-900">{titulo}</h2>
+      <h3 className="mb-1 text-xl font-semibold text-slate-900">{titulo}</h3>
       {nota && <p className="mb-4 text-sm text-slate-600">{nota}</p>}
       {children}
     </section>
@@ -45,6 +46,13 @@ function Alias({ valor, extra }: { valor: string; extra?: string }) {
       {extra && <> · {extra}</>}
     </span>
   )
+}
+
+/** La clase o clases de Tailwind del token. */
+function Clase({ ruta }: { ruta: string }) {
+  const lista = clases(ruta)
+  if (!lista.length) return null
+  return <code className="block font-mono text-xs break-all text-violet-700">{lista.join(' · ')}</code>
 }
 
 function Ratio({ valor, minimo }: { valor: number; minimo: number }) {
@@ -90,6 +98,7 @@ function Fondos() {
               <div className="p-2">
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
               </div>
             </div>
           )
@@ -115,6 +124,7 @@ function Primeros({ grupo, titulo, minimo, muestra }: { grupo: 'text' | 'icon'; 
               <div className="p-2">
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
                 <span className="block font-mono text-xs text-slate-500">sobre color.background.{bg}</span>
                 {!nombre.endsWith('disabled') && <Ratio valor={contraste(c, fondo(bg))} minimo={minimo} />}
               </div>
@@ -144,6 +154,7 @@ function Bordes() {
               <div>
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
                 {nombre !== 'neutral' && <Ratio valor={contraste(c, fondo('neutral'))} minimo={3} />}
               </div>
             </div>
@@ -167,6 +178,7 @@ function Tipografia() {
           <div key={k} className="grid grid-cols-[16rem_1fr] items-center gap-6 border-b border-slate-100 py-4">
             <div>
               <Nombre>typography.{k}</Nombre>
+              <Clase ruta={`typography.${k}.font-size`} />
               {(['font-size', 'line-height', 'font-weight'] as const).map((p) => (
                 <Alias key={p} valor={`${p}: ${g[p].$value}`} />
               ))}
@@ -199,6 +211,7 @@ function Fila({ nombre, valor, extra, children }: { nombre: string; valor: strin
       <div>
         <Nombre>{nombre}</Nombre>
         <Alias valor={valor} extra={extra} />
+        <Clase ruta={nombre} />
       </div>
       <div className="min-w-0">{children}</div>
     </div>
@@ -227,6 +240,7 @@ function Caja({ nombre, valor, extra, style }: { nombre: string; valor: string; 
       <div>
         <Nombre>{nombre}</Nombre>
         <Alias valor={valor} extra={extra} />
+        <Clase ruta={nombre} />
       </div>
     </div>
   )
@@ -289,6 +303,7 @@ function Elevaciones() {
                 <div className="h-24 rounded-xl bg-white" style={{ boxShadow: sombra }} />
                 <div>
                   <Nombre>elevation.{k}</Nombre>
+                  <Clase ruta={`elevation.${k}`} />
                   {(['offsetX', 'offsetY', 'blur', 'spread', 'color'] as const).map((p) => (
                     <Alias key={p} valor={`${p}: ${v[p]}`} />
                   ))}
@@ -302,25 +317,22 @@ function Elevaciones() {
   )
 }
 
-export function Semanticos() {
-  return (
-    <div className="text-slate-900">
-      <Fondos />
-      <Primeros grupo="text" titulo="Textos." minimo={4.5} muestra={() => <span className="text-base font-semibold">Tu próxima cita</span>} />
-      <Primeros
-        grupo="icon"
-        titulo="Iconos."
-        minimo={3}
-        muestra={(c) => (
-<IconHeartbeat size={24} color={c} aria-hidden="true" />
-        )}
-      />
-      <Bordes />
-      <Tipografia />
-      <Espacios />
-      <Radios />
-      <Grosores />
-      <Elevaciones />
-    </div>
-  )
+function Textos() {
+  return <Primeros grupo="text" titulo="Textos." minimo={4.5} muestra={() => <span className="text-base font-semibold">Tu próxima cita</span>} />
+}
+
+function Iconos() {
+  return <Primeros grupo="icon" titulo="Iconos." minimo={3} muestra={(c) => <IconHeartbeat size={24} color={c} aria-hidden="true" />} />
+}
+
+export {
+  Fondos,
+  Textos,
+  Iconos,
+  Bordes as BordesColor,
+  Tipografia as TipografiaSemantica,
+  Espacios,
+  Radios as RadiosSemanticos,
+  Grosores,
+  Elevaciones,
 }

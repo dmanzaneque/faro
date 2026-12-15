@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Los tokens de faro, generados desde tokens/tokens.json con npm run tokens. */
+@import "./styles/tokens.css";
+@import "./styles/theme.css";
+
 /*
   La paleta de la página "Tailwind" construye los nombres de clase al vuelo
   (bg-red-50, bg-red-100…), así que Tailwind no puede encontrarlos leyendo el

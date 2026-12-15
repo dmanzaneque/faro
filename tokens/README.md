@@ -14,7 +14,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 | --- | --- | --- | --- |
 | **primitive** | Los valores de verdad: cada color, cada medida y cada tamaño de letra disponible. No dicen para qué sirven. | `color.blue.600`, `spacing.200`, `radius.pill` | Nada: es el único nivel con valores escritos a mano. |
 | **semantic** | Para qué se usa cada valor. Es el nivel que usan las pantallas. | `color.background.brand`, `space.sm`, `radius.full` | Solo a **primitive**. |
-| **component** | Las decisiones de un componente concreto. | `button.primary.background.hover` | Solo a **semantic**. |
+| **component** | Las decisiones de un componente concreto. | `button.background.primary.hover` | Solo a **semantic**. |
 
 **La regla de oro:** cada nivel solo apunta al de justo debajo, y siempre con un alias (una referencia al nombre de otro token, explicada en la sección 3).
 
@@ -23,7 +23,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 - Un component nunca apunta directamente a un primitive ni lleva un valor escrito a mano. Si le falta un semantic, se crea primero el semantic.
 
 ```
-component   button.primary.background.hover
+component   button.background.primary.hover
                │  apunta a
 semantic    color.background.brand.hover
                │  apunta a
@@ -32,7 +32,7 @@ primitive   color.blue.700  →  el valor real
 
 Así, cambiar la marca de azul a otro color solo exige tocar los semantic, y los componentes no se enteran.
 
-## 2. Cómo se nombra un token de color
+## 2. Cómo se nombran los tokens de color y de componente
 
 Los tokens de color del nivel semantic siguen siempre esta fórmula, en este orden:
 
@@ -70,6 +70,23 @@ Otras reglas de nombre, para todos los tokens:
 - Las partes se separan con un punto.
 - Si una parte tiene dos palabras, van unidas con guion: `font-size`, `border-width`, `line-height`.
 - Las tallas usan siempre la misma escala: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, y `full` en los radios.
+
+### Cómo se nombra un token de componente
+
+Los tokens de componente siguen la fórmula:
+
+```
+[component].[element].[variant].[size o state]
+```
+
+- **component**: el componente, en minúsculas: `button`, `input`, `card`, `badge`.
+- **element**: la parte que se pinta o se mide. Por ejemplo `background`, `text`, `border`, `radius`, `padding-x`, `padding-y`, `gap` o `typography`.
+- **variant**: el valor de la prop `variant` del componente, si cambia con ella: `primary`, `secondary`, `danger`… Así la clase se lee igual que la prop.
+- **size o state**: la talla de la prop `size` (`sm`, `md`, `lg`) o el estado (`hover`, `pressed`, `disabled`, `focus`), si hace falta.
+
+Ejemplos: `button.background.primary.hover`, `button.padding-x.sm`, `input.border.error` o `card.radius`.
+
+Los estilos de texto de un componente son un grupo con `font-size`, `line-height` y `font-weight`, cada uno con un alias al estilo semantic que usa (`button.typography.sm` → `typography.label`).
 
 ## 3. El formato: DTCG
 
@@ -128,9 +145,9 @@ Un trozo de cada nivel, para ver cómo encajan (los valores son de ejemplo):
     }
   },
   "button": {
-    "primary": {
-      "background": {
-        "$type": "color",
+    "background": {
+      "$type": "color",
+      "primary": {
         "$root": {
           "$value": "{color.background.brand}",
           "$description": "Fondo del botón principal."
@@ -141,6 +158,45 @@ Un trozo de cada nivel, para ver cómo encajan (los valores son de ejemplo):
 }
 ```
 
+## 4. De tokens.json a código
+
+Después de cambiar `tokens/tokens.json`, se ejecuta:
+
+```bash
+npm run tokens
+```
+
+Este comando genera tres archivos, que **no se editan a mano**:
+
+| Archivo | Qué es |
+| --- | --- |
+| `src/styles/tokens.css` | Una variable CSS por token (`--faro-color-background-brand`…). Guarda los valores. |
+| `src/styles/theme.css` | Convierte cada token semantic y de componente en una clase de Tailwind (`bg-background-brand`…). |
+| `docs/tokens.md` | La tabla de cada token con su clase de Tailwind. |
+
+**Cómo se llama la clase de un token:** la utilidad de Tailwind más el nombre del token, con guiones en lugar de puntos y sin `color.` ni `typography.` delante. Por ejemplo:
+
+| Token | Clase |
+| --- | --- |
+| `color.background.brand` | `bg-background-brand` |
+| `color.text.neutral` | `text-text-neutral` |
+| `typography.heading` | `text-heading` |
+| `space.md` | `p-space-md`, `gap-space-md`… |
+| `radius.md` | `rounded-radius-md` |
+| `border-width.default` | `border-width-default` |
+| `elevation.md` | `shadow-elevation-md` |
+| `button.padding-x.sm` | `px-button-padding-x-sm` |
+
+El comando se niega a generar los archivos si algún token no tiene `$description`, si un alias apunta a un token que no existe o si una clase se llamaría igual que una que ya trae Tailwind. Tampoco cambia ninguna escala de Tailwind: `p-4` o `rounded-lg` siguen valiendo lo mismo.
+
+Para comprobar que los archivos generados están al día sin escribirlos:
+
+```bash
+npm run tokens -- --check
+```
+
+Esta comprobación también se ejecuta en GitHub cada vez que se publica Storybook.
+
 ## Lista para revisar un token nuevo
 
 - [ ] Está en el nivel correcto: primitive, semantic o component.
@@ -148,3 +204,4 @@ Un trozo de cada nivel, para ver cómo encajan (los valores son de ejemplo):
 - [ ] Si es de color, su nombre sigue `[category].[element].[role].[modifier].[state]` con los valores de la tabla.
 - [ ] Tiene `$value` y `$description`, y su `$type` está en el grupo.
 - [ ] No contradice ningún ADR de `docs/adr/`. Si lo hace, primero se escribe un ADR nuevo.
+- [ ] Se ha ejecutado `npm run tokens` y los archivos generados van en la misma PR.

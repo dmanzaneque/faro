@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { SombrasPrimitivas } from '../Primitivos'
+import { Elevaciones } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Sombras" />
+
+# Sombras
+
+Las sombras separan un elemento del fondo, como si flotara encima.
+
+## Semánticos
+
+Tres elevaciones: `sm` (tarjetas), `md` (menús y desplegables) y `lg` (ventanas encima del contenido). Se aplican con `shadow-elevation-…`.
+
+<Unstyled>
+  <Elevaciones />
+</Unstyled>
+
+## Primitivos
+
+No hay sombras ya hechas, solo piezas sueltas para montarlas: desplazamiento, desenfoque y color.
+
+<Unstyled>
+  <SombrasPrimitivas />
+</Unstyled>

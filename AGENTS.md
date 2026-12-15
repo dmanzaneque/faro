@@ -34,3 +34,4 @@ faro reúne los fundamentos visuales, los componentes y las pautas con los que s
 | --- | --- | --- |
 | [ADR-001](docs/adr/001-alcance.md) | Alcance y principios | Aceptado |
 | [ADR-002](docs/adr/002-tokens.md) | Tokens: origen, estructura y marca | Aceptado |
+| [ADR-003](docs/adr/003-tokens-en-codigo.md) | Tokens en el código: generación, clases y componentes | Aceptado |

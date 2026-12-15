@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { TokensComponente } from '../TokensComponente'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Tokens de componente" />
+
+# Tokens de componente
+
+Las decisiones de cada componente. Cada token apunta a un token **semántico**, nunca a un primitivo, y tiene su clase de Tailwind. Los componentes de `src/components/` solo usan estas clases.
+
+Se nombran con la fórmula `[component].[element].[variant].[size o state]`, con el nombre de la variante del componente. Por ejemplo, `button.background.primary.hover` es el fondo del botón `variant="primary"` con el ratón encima.
+
+<Unstyled>
+  <TokensComponente />
+</Unstyled>

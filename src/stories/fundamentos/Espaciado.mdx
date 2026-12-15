@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { EspaciadoPrimitivo } from '../Primitivos'
+import { Espacios } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Espaciado" />
+
+# Espaciado
+
+Los espacios para separar y rellenar elementos.
+
+## Semánticos
+
+Diez tallas, de `none` a `4xl`. Sirven con cualquier utilidad de espacio de Tailwind: `p-space-md` (relleno), `px-space-md` (relleno a los lados), `m-space-md` (margen), `gap-space-md` (separación entre elementos)…
+
+<Unstyled>
+  <Espacios />
+</Unstyled>
+
+## Primitivos
+
+La escala numérica: **100 son 4px**. No tiene clase de Tailwind propia.
+
+<Unstyled>
+  <EspaciadoPrimitivo />
+</Unstyled>

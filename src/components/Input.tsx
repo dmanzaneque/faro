@@ -18,10 +18,12 @@ export interface InputProps
   size?: InputSize
 }
 
+// Todas las clases salen de los tokens del componente (input.* en tokens/tokens.json).
+// El alto sale del relleno de arriba y abajo más el interlineado del texto.
 const sizeClasses: Record<InputSize, string> = {
-  sm: 'h-8 text-sm',
-  md: 'h-10 text-sm',
-  lg: 'h-12 text-base',
+  sm: 'py-input-padding-y-sm',
+  md: 'py-input-padding-y-md',
+  lg: 'py-input-padding-y-lg',
 }
 
 export function Input({
@@ -40,18 +42,18 @@ export function Input({
   const message = error ?? hint
 
   return (
-    <div className={['flex flex-col gap-1.5', className].join(' ')}>
+    <div className={['flex flex-col gap-input-gap', className].join(' ')}>
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-gray-900">
+        <label htmlFor={inputId} className="text-input-label-typography text-input-text-label">
           {label}
         </label>
       )}
       <div className="relative">
         {IconComponent && (
           <IconComponent
-            size={18}
+            size={16}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
+            className="pointer-events-none absolute top-1/2 left-input-icon-offset -translate-y-1/2 text-input-icon"
           />
         )}
         <input
@@ -59,13 +61,13 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={[
-            'w-full rounded-lg border bg-white px-3 text-gray-900 placeholder:text-gray-400',
-            'focus:outline-2 focus:outline-offset-0',
-            'disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500',
+            'w-full border-width-default rounded-input-radius bg-input-background px-input-padding-x text-input-typography text-input-text placeholder:text-input-text-placeholder',
+            'focus:outline-width-focus',
+            'disabled:cursor-not-allowed disabled:bg-input-background-disabled disabled:text-input-text-disabled',
             error
-              ? 'border-red-500 focus:outline-red-500'
-              : 'border-gray-300 focus:outline-blue-600',
-            IconComponent ? 'pl-10' : '',
+              ? 'border-input-border-error focus:outline-input-border-error'
+              : 'border-input-border focus:outline-input-border-focus',
+            IconComponent ? 'pl-input-padding-icon' : '',
             sizeClasses[size],
           ].join(' ')}
           {...rest}
@@ -74,7 +76,7 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={['text-sm', error ? 'text-red-600' : 'text-gray-500'].join(' ')}
+          className={['text-input-message-typography', error ? 'text-input-text-error' : 'text-input-text-hint'].join(' ')}
         >
           {message}
         </p>

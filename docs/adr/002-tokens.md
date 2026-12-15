@@ -6,6 +6,7 @@
 | **Fecha** | 15 de diciembre de 2026 |
 | **Autora** | [@dmanzaneque](https://github.com/dmanzaneque) |
 | **Concreta** | [ADR-001 · Alcance y principios](001-alcance.md) |
+| **Concretado por** | [ADR-003 · Tokens en el código](003-tokens-en-codigo.md) |
 
 > Un **token** es una decisión de diseño con nombre propio: un color, un espacio, un radio… Los componentes y las pantallas usan el nombre en lugar de escribir el valor a mano.
 

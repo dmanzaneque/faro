@@ -5,7 +5,7 @@
 | **Estado** | Aceptado |
 | **Fecha** | 2 de diciembre de 2026 |
 | **Autora** | [@dmanzaneque](https://github.com/dmanzaneque) |
-| **Concretado por** | [ADR-002 · Tokens: origen, estructura y marca](002-tokens.md) |
+| **Concretado por** | [ADR-002 · Tokens: origen, estructura y marca](002-tokens.md) y [ADR-003 · Tokens en el código](003-tokens-en-codigo.md) |
 
 > Un **ADR** (registro de decisión de arquitectura) es un documento corto que deja por escrito una decisión importante: por qué se tomó, qué se decidió y qué consecuencias tiene. Si más adelante la decisión cambia, no se borra este documento: se escribe uno nuevo que lo sustituye.
 

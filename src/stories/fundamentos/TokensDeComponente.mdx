@@ -9,7 +9,7 @@ import { TokensComponente } from '../TokensComponente'
 
 Las decisiones de cada componente. Cada token apunta a un token **semántico**, nunca a un primitivo, y tiene su clase de Tailwind. Los componentes de `src/components/` solo usan estas clases.
 
-Se nombran con la fórmula `[component].[element].[variant].[size o state]`, con el nombre de la variante del componente. Por ejemplo, `button.background.primary.hover` es el fondo del botón `variant="primary"` con el ratón encima.
+Se nombran con la misma fórmula que los semánticos, con el componente delante: `[component].[element].[role].[modifier].[state]`. Por ejemplo, `button.background.brand.hover` es el fondo del botón principal (`variant="primary"`) con el ratón encima, y apunta a `color.background.brand.hover`. Cada componente tiene también sus tokens de color de icono (`icon`) y de grosor de borde (`border-width`).
 
 <Unstyled>
   <TokensComponente />

@@ -19,13 +19,22 @@ export interface BadgeProps {
   className?: string
 }
 
-// Todas las clases salen de los tokens del componente (badge.* en tokens/tokens.json).
+// Todas las clases salen de los tokens del componente (badge.* en tokens/tokens.json),
+// que se nombran como los semánticos. La variante danger usa el rol error.
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-badge-background-neutral text-badge-text-neutral',
-  info: 'bg-badge-background-info text-badge-text-info',
-  success: 'bg-badge-background-success text-badge-text-success',
-  warning: 'bg-badge-background-warning text-badge-text-warning',
-  danger: 'bg-badge-background-danger text-badge-text-danger',
+  neutral: 'bg-badge-background-neutral-subtle text-badge-text-neutral',
+  info: 'bg-badge-background-info-subtle text-badge-text-info',
+  success: 'bg-badge-background-success-subtle text-badge-text-success',
+  warning: 'bg-badge-background-warning-subtle text-badge-text-warning',
+  danger: 'bg-badge-background-error-subtle text-badge-text-error',
+}
+
+const iconClasses: Record<BadgeVariant, string> = {
+  neutral: 'text-badge-icon-neutral',
+  info: 'text-badge-icon-info',
+  success: 'text-badge-icon-success',
+  warning: 'text-badge-icon-warning',
+  danger: 'text-badge-icon-error',
 }
 
 // Mínimo 4px (space.xs) arriba y abajo para que se pueda pulsar con comodidad.
@@ -49,7 +58,7 @@ export function Badge({
     variantClasses[variant],
     sizeClasses[size],
     onClick
-      ? 'cursor-pointer hover:underline focus-visible:outline-width-focus focus-visible:outline-offset-focus focus-visible:outline-badge-border-focus'
+      ? 'cursor-pointer hover:underline focus-visible:outline-badge-border-width-focus focus-visible:outline-offset-badge-border-width-focus focus-visible:outline-badge-border-focus'
       : '',
     className,
   ].join(' ')
@@ -57,7 +66,7 @@ export function Badge({
   const content = (
     <>
       {IconComponent && (
-        <IconComponent size={iconSizes[size]} stroke={2} aria-hidden="true" />
+        <IconComponent size={iconSizes[size]} stroke={2} aria-hidden="true" className={iconClasses[variant]} />
       )}
       {children}
     </>

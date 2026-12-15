@@ -44,7 +44,7 @@ export function Input({
   return (
     <div className={['flex flex-col gap-input-gap', className].join(' ')}>
       {label && (
-        <label htmlFor={inputId} className="text-input-label-typography text-input-text-label">
+        <label htmlFor={inputId} className="text-input-label-typography text-input-text-neutral">
           {label}
         </label>
       )}
@@ -53,7 +53,7 @@ export function Input({
           <IconComponent
             size={16}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-input-icon-offset -translate-y-1/2 text-input-icon"
+            className="pointer-events-none absolute top-1/2 left-input-icon-offset -translate-y-1/2 text-input-icon-neutral-subtle"
           />
         )}
         <input
@@ -61,12 +61,12 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={[
-            'w-full border-width-default rounded-input-radius bg-input-background px-input-padding-x text-input-typography text-input-text placeholder:text-input-text-placeholder',
-            'focus:outline-width-focus',
-            'disabled:cursor-not-allowed disabled:bg-input-background-disabled disabled:text-input-text-disabled',
+            'w-full border-input-border-width-default rounded-input-radius bg-input-background-neutral px-input-padding-x text-input-typography text-input-text-neutral placeholder:text-input-text-neutral-subtle',
+            'focus:outline-input-border-width-focus',
+            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             error
               ? 'border-input-border-error focus:outline-input-border-error'
-              : 'border-input-border focus:outline-input-border-focus',
+              : 'border-input-border-neutral-strong focus:outline-input-border-focus',
             IconComponent ? 'pl-input-padding-icon' : '',
             sizeClasses[size],
           ].join(' ')}
@@ -76,7 +76,7 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={['text-input-message-typography', error ? 'text-input-text-error' : 'text-input-text-hint'].join(' ')}
+          className={['text-input-message-typography', error ? 'text-input-text-error' : 'text-input-text-neutral-subtle'].join(' ')}
         >
           {message}
         </p>

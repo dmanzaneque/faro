@@ -73,9 +73,9 @@ Los primitivos no tienen clase: solo se usan a través de los semantic.
 | `radius.lg` | `{radius.300}` | `rounded-radius-lg` |
 | `radius.xl` | `{radius.400}` | `rounded-radius-xl` |
 | `radius.full` | `{radius.pill}` | `rounded-radius-full` |
-| `border-width.default` | `{border-width.1}` | `border-width-default`, `outline-width-default`, `outline-offset-default` |
-| `border-width.strong` | `{border-width.2}` | `border-width-strong`, `outline-width-strong`, `outline-offset-strong` |
-| `border-width.focus` | `{border-width.2}` | `border-width-focus`, `outline-width-focus`, `outline-offset-focus` |
+| `border-width.default` | `{border-width.1}` | `border-width-default`, `border-t-width-default`, `outline-width-default`, `outline-offset-default` |
+| `border-width.strong` | `{border-width.2}` | `border-width-strong`, `border-t-width-strong`, `outline-width-strong`, `outline-offset-strong` |
+| `border-width.focus` | `{border-width.2}` | `border-width-focus`, `border-t-width-focus`, `outline-width-focus`, `outline-offset-focus` |
 | `space.none` | `{spacing.0}` | `p-space-none` |
 | `space.2xs` | `{spacing.050}` | `p-space-2xs` |
 | `space.xs` | `{spacing.100}` | `p-space-xs` |
@@ -100,25 +100,32 @@ Los primitivos no tienen clase: solo se usan a través de los semantic.
 
 | Token | Apunta a | Clase de Tailwind |
 | --- | --- | --- |
-| `button.background.primary` | `{color.background.brand}` | `bg-button-background-primary` |
-| `button.background.primary.hover` | `{color.background.brand.hover}` | `bg-button-background-primary-hover` |
-| `button.background.primary.pressed` | `{color.background.brand.pressed}` | `bg-button-background-primary-pressed` |
-| `button.background.secondary` | `{color.background.neutral}` | `bg-button-background-secondary` |
-| `button.background.secondary.hover` | `{color.background.neutral.hover}` | `bg-button-background-secondary-hover` |
-| `button.background.secondary.pressed` | `{color.background.neutral.pressed}` | `bg-button-background-secondary-pressed` |
-| `button.background.ghost.hover` | `{color.background.brand.subtle}` | `bg-button-background-ghost-hover` |
-| `button.background.ghost.pressed` | `{color.background.brand.subtle}` | `bg-button-background-ghost-pressed` |
-| `button.background.danger` | `{color.background.error}` | `bg-button-background-danger` |
-| `button.background.danger.hover` | `{color.background.error.hover}` | `bg-button-background-danger-hover` |
-| `button.background.danger.pressed` | `{color.background.error.pressed}` | `bg-button-background-danger-pressed` |
-| `button.background.disabled` | `{color.background.neutral.disabled}` | `bg-button-background-disabled` |
-| `button.text.primary` | `{color.text.brand.inverted}` | `text-button-text-primary` |
-| `button.text.secondary` | `{color.text.neutral}` | `text-button-text-secondary` |
-| `button.text.ghost` | `{color.text.brand}` | `text-button-text-ghost` |
-| `button.text.danger` | `{color.text.error.inverted}` | `text-button-text-danger` |
-| `button.text.disabled` | `{color.text.neutral.disabled}` | `text-button-text-disabled` |
-| `button.border.secondary` | `{color.border.neutral.strong}` | `border-button-border-secondary` |
+| `button.background.brand` | `{color.background.brand}` | `bg-button-background-brand` |
+| `button.background.brand.hover` | `{color.background.brand.hover}` | `bg-button-background-brand-hover` |
+| `button.background.brand.pressed` | `{color.background.brand.pressed}` | `bg-button-background-brand-pressed` |
+| `button.background.brand.subtle.hover` | `{color.background.brand.subtle}` | `bg-button-background-brand-subtle-hover` |
+| `button.background.brand.subtle.pressed` | `{color.background.brand.subtle}` | `bg-button-background-brand-subtle-pressed` |
+| `button.background.neutral` | `{color.background.neutral}` | `bg-button-background-neutral` |
+| `button.background.neutral.hover` | `{color.background.neutral.hover}` | `bg-button-background-neutral-hover` |
+| `button.background.neutral.pressed` | `{color.background.neutral.pressed}` | `bg-button-background-neutral-pressed` |
+| `button.background.neutral.disabled` | `{color.background.neutral.disabled}` | `bg-button-background-neutral-disabled` |
+| `button.background.error` | `{color.background.error}` | `bg-button-background-error` |
+| `button.background.error.hover` | `{color.background.error.hover}` | `bg-button-background-error-hover` |
+| `button.background.error.pressed` | `{color.background.error.pressed}` | `bg-button-background-error-pressed` |
+| `button.text.brand` | `{color.text.brand}` | `text-button-text-brand` |
+| `button.text.brand.inverted` | `{color.text.brand.inverted}` | `text-button-text-brand-inverted` |
+| `button.text.neutral` | `{color.text.neutral}` | `text-button-text-neutral` |
+| `button.text.neutral.disabled` | `{color.text.neutral.disabled}` | `text-button-text-neutral-disabled` |
+| `button.text.error.inverted` | `{color.text.error.inverted}` | `text-button-text-error-inverted` |
+| `button.icon.brand` | `{color.icon.brand}` | `text-button-icon-brand` |
+| `button.icon.brand.inverted` | `{color.icon.brand.inverted}` | `text-button-icon-brand-inverted` |
+| `button.icon.neutral` | `{color.icon.neutral}` | `text-button-icon-neutral` |
+| `button.icon.neutral.disabled` | `{color.icon.neutral.disabled}` | `text-button-icon-neutral-disabled` |
+| `button.icon.error.inverted` | `{color.icon.error.inverted}` | `text-button-icon-error-inverted` |
+| `button.border.neutral.strong` | `{color.border.neutral.strong}` | `border-button-border-neutral-strong` |
 | `button.border.focus` | `{color.border.focus}` | `outline-button-border-focus` |
+| `button.border-width.default` | `{border-width.default}` | `border-button-border-width-default`, `border-t-button-border-width-default`, `outline-button-border-width-default`, `outline-offset-button-border-width-default` |
+| `button.border-width.focus` | `{border-width.focus}` | `border-button-border-width-focus`, `border-t-button-border-width-focus`, `outline-button-border-width-focus`, `outline-offset-button-border-width-focus` |
 | `button.radius` | `{radius.full}` | `rounded-button-radius` |
 | `button.padding-x.sm` | `{space.md}` | `px-button-padding-x-sm` |
 | `button.padding-x.md` | `{space.lg}` | `px-button-padding-x-md` |
@@ -137,18 +144,18 @@ Los primitivos no tienen clase: solo se usan a través de los semantic.
 
 | Token | Apunta a | Clase de Tailwind |
 | --- | --- | --- |
-| `input.background` | `{color.background.neutral}` | `bg-input-background` |
-| `input.background.disabled` | `{color.background.neutral.disabled}` | `bg-input-background-disabled` |
-| `input.text` | `{color.text.neutral}` | `text-input-text` |
-| `input.text.placeholder` | `{color.text.neutral.subtle}` | `text-input-text-placeholder` |
-| `input.text.disabled` | `{color.text.neutral.disabled}` | `text-input-text-disabled` |
-| `input.text.label` | `{color.text.neutral}` | `text-input-text-label` |
-| `input.text.hint` | `{color.text.neutral.subtle}` | `text-input-text-hint` |
+| `input.background.neutral` | `{color.background.neutral}` | `bg-input-background-neutral` |
+| `input.background.neutral.disabled` | `{color.background.neutral.disabled}` | `bg-input-background-neutral-disabled` |
+| `input.text.neutral` | `{color.text.neutral}` | `text-input-text-neutral` |
+| `input.text.neutral.subtle` | `{color.text.neutral.subtle}` | `text-input-text-neutral-subtle` |
+| `input.text.neutral.disabled` | `{color.text.neutral.disabled}` | `text-input-text-neutral-disabled` |
 | `input.text.error` | `{color.text.error}` | `text-input-text-error` |
-| `input.icon` | `{color.icon.neutral.subtle}` | `text-input-icon` |
-| `input.border` | `{color.border.neutral.strong}` | `border-input-border` |
+| `input.icon.neutral.subtle` | `{color.icon.neutral.subtle}` | `text-input-icon-neutral-subtle` |
+| `input.border.neutral.strong` | `{color.border.neutral.strong}` | `border-input-border-neutral-strong` |
 | `input.border.error` | `{color.border.error}` | `border-input-border-error` |
 | `input.border.focus` | `{color.border.focus}` | `outline-input-border-focus` |
+| `input.border-width.default` | `{border-width.default}` | `border-input-border-width-default`, `border-t-input-border-width-default`, `outline-input-border-width-default`, `outline-offset-input-border-width-default` |
+| `input.border-width.focus` | `{border-width.focus}` | `border-input-border-width-focus`, `border-t-input-border-width-focus`, `outline-input-border-width-focus`, `outline-offset-input-border-width-focus` |
 | `input.radius` | `{radius.md}` | `rounded-input-radius` |
 | `input.padding-x` | `{space.md}` | `px-input-padding-x` |
 | `input.padding-y.sm` | `{space.2xs}` | `py-input-padding-y-sm` |
@@ -165,20 +172,21 @@ Los primitivos no tienen clase: solo se usan a través de los semantic.
 
 | Token | Apunta a | Clase de Tailwind |
 | --- | --- | --- |
-| `card.background` | `{color.background.neutral}` | `bg-card-background` |
-| `card.text` | `{color.text.neutral}` | `text-card-text` |
-| `card.text.description` | `{color.text.neutral.subtle}` | `text-card-text-description` |
-| `card.border` | `{color.border.neutral}` | `border-card-border` |
+| `card.background.neutral` | `{color.background.neutral}` | `bg-card-background-neutral` |
+| `card.background.brand.subtle` | `{color.background.brand.subtle}` | `bg-card-background-brand-subtle` |
+| `card.text.neutral` | `{color.text.neutral}` | `text-card-text-neutral` |
+| `card.text.neutral.subtle` | `{color.text.neutral.subtle}` | `text-card-text-neutral-subtle` |
+| `card.icon.brand` | `{color.icon.brand}` | `text-card-icon-brand` |
+| `card.border.neutral` | `{color.border.neutral}` | `border-card-border-neutral` |
+| `card.border-width.default` | `{border-width.default}` | `border-card-border-width-default`, `border-t-card-border-width-default`, `outline-card-border-width-default`, `outline-offset-card-border-width-default` |
 | `card.elevation` | `{elevation.md}` | `shadow-card-elevation` |
 | `card.radius` | `{radius.lg}` | `rounded-card-radius` |
 | `card.padding` | `{space.xl}` | `p-card-padding` |
 | `card.gap` | `{space.lg}` | `gap-card-gap` |
 | `card.header.gap` | `{space.md}` | `gap-card-header-gap` |
 | `card.header.text-gap` | `{space.xs}` | `gap-card-header-text-gap` |
-| `card.icon.background` | `{color.background.brand.subtle}` | `bg-card-icon-background` |
-| `card.icon.color` | `{color.icon.brand}` | `text-card-icon-color` |
-| `card.icon.radius` | `{radius.md}` | `rounded-card-icon-radius` |
-| `card.icon.padding` | `{space.sm}` | `p-card-icon-padding` |
+| `card.icon-box.radius` | `{radius.md}` | `rounded-card-icon-box-radius` |
+| `card.icon-box.padding` | `{space.sm}` | `p-card-icon-box-padding` |
 | `card.footer.gap` | `{space.sm}` | `gap-card-footer-gap` |
 | `card.footer.padding-top` | `{space.lg}` | `pt-card-footer-padding-top` |
 | `card.title.typography` | `{typography.title.font-size} · {typography.title.line-height} · {typography.title.font-weight}` | `text-card-title-typography` |
@@ -188,17 +196,23 @@ Los primitivos no tienen clase: solo se usan a través de los semantic.
 
 | Token | Apunta a | Clase de Tailwind |
 | --- | --- | --- |
-| `badge.background.neutral` | `{color.background.neutral.subtle}` | `bg-badge-background-neutral` |
-| `badge.background.info` | `{color.background.info.subtle}` | `bg-badge-background-info` |
-| `badge.background.success` | `{color.background.success.subtle}` | `bg-badge-background-success` |
-| `badge.background.warning` | `{color.background.warning.subtle}` | `bg-badge-background-warning` |
-| `badge.background.danger` | `{color.background.error.subtle}` | `bg-badge-background-danger` |
+| `badge.background.neutral.subtle` | `{color.background.neutral.subtle}` | `bg-badge-background-neutral-subtle` |
+| `badge.background.info.subtle` | `{color.background.info.subtle}` | `bg-badge-background-info-subtle` |
+| `badge.background.success.subtle` | `{color.background.success.subtle}` | `bg-badge-background-success-subtle` |
+| `badge.background.warning.subtle` | `{color.background.warning.subtle}` | `bg-badge-background-warning-subtle` |
+| `badge.background.error.subtle` | `{color.background.error.subtle}` | `bg-badge-background-error-subtle` |
 | `badge.text.neutral` | `{color.text.neutral}` | `text-badge-text-neutral` |
 | `badge.text.info` | `{color.text.info}` | `text-badge-text-info` |
 | `badge.text.success` | `{color.text.success}` | `text-badge-text-success` |
 | `badge.text.warning` | `{color.text.warning}` | `text-badge-text-warning` |
-| `badge.text.danger` | `{color.text.error}` | `text-badge-text-danger` |
+| `badge.text.error` | `{color.text.error}` | `text-badge-text-error` |
+| `badge.icon.neutral` | `{color.icon.neutral}` | `text-badge-icon-neutral` |
+| `badge.icon.info` | `{color.icon.info}` | `text-badge-icon-info` |
+| `badge.icon.success` | `{color.icon.success}` | `text-badge-icon-success` |
+| `badge.icon.warning` | `{color.icon.warning}` | `text-badge-icon-warning` |
+| `badge.icon.error` | `{color.icon.error}` | `text-badge-icon-error` |
 | `badge.border.focus` | `{color.border.focus}` | `outline-badge-border-focus` |
+| `badge.border-width.focus` | `{border-width.focus}` | `border-badge-border-width-focus`, `border-t-badge-border-width-focus`, `outline-badge-border-width-focus`, `outline-offset-badge-border-width-focus` |
 | `badge.radius` | `{radius.full}` | `rounded-badge-radius` |
 | `badge.padding-x.sm` | `{space.sm}` | `px-badge-padding-x-sm` |
 | `badge.padding-x.md` | `{space.md}` | `px-badge-padding-x-md` |

@@ -1,0 +1,16 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Breakpoints } from '../Primitivos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Breakpoints" />
+
+# Breakpoints
+
+Los anchos de pantalla a partir de los que cambia el diseño, los mismos que usa Tailwind (`sm`, `md`, `lg`, `xl` y `2xl`).
+
+Solo hay **primitivos**: faro no tiene tokens de colocación (layout), así que los breakpoints no tienen semánticos ni clase propia. En el código se siguen usando los prefijos de Tailwind (`md:`, `lg:`…), que valen lo mismo.
+
+<Unstyled>
+  <Breakpoints />
+</Unstyled>

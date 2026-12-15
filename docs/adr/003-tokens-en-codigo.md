@@ -75,7 +75,17 @@ El alto de los botones y los campos ya no es fijo: sale del relleno de arriba y 
 
 `docs/componentes.md` tiene una columna **Solo tokens** que marca los componentes que cumplen esta regla.
 
-### 5. Lo que queda para más adelante
+### 5. Storybook: una página por tipo de token
+
+La sección **Fundamentos** de Storybook tiene una página por tipo de token. Sustituye a las páginas «Primitivos» y «Semánticos» de ADR-002:
+- **Cómo funcionan los tokens**: el manual, que lee `tokens/README.md`;
+- **Colores**, **Tipografía**, **Espaciado**, **Radios**, **Bordes**, **Sombras** y **Breakpoints**: cada una enseña sus primitivos y sus semánticos, con la clase de Tailwind de cada token;
+- **Tokens de componente**: los tokens de cada componente, con el semántico al que apuntan, su valor y su clase;
+- **Clases de Tailwind**: la tabla completa, que lee `docs/tokens.md`.
+
+Ninguna página guarda valores: todas leen `tokens/tokens.json` o los archivos generados. Si cambia un token, las páginas cambian solas.
+
+### 6. Lo que queda para más adelante
 
 - **Tamaños de icono.** Los iconos siguen con su tamaño como número (`size={16}`) hasta que haya tokens de tamaño de icono.
 - **Línea de separación del pie de Card.** Sigue usando `border-t`, el grosor por defecto de Tailwind (1px), hasta que haya una clase de grosor solo para el borde de arriba.

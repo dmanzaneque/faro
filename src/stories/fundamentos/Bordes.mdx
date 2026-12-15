@@ -1,0 +1,31 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { BordesPrimitivos } from '../Primitivos'
+import { Grosores } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Bordes" />
+
+# Bordes
+
+El grosor de los bordes y del contorno que aparece al llegar a un elemento con la tecla Tab. Los **colores** de borde están en **Fundamentos/Colores** (`color.border`).
+
+## Semánticos
+
+Tres grosores: `default`, `strong` y `focus`. Tailwind no tiene una escala de grosores con nombre, así que cada uno crea tres clases:
+
+- `border-width-…`: el grosor del borde;
+- `outline-width-…`: el grosor del contorno;
+- `outline-offset-…`: la separación entre el contorno y el elemento.
+
+<Unstyled>
+  <Grosores />
+</Unstyled>
+
+## Primitivos
+
+Con los nombres de Tailwind: **1 es 1px**. No tienen clase de Tailwind propia.
+
+<Unstyled>
+  <BordesPrimitivos />
+</Unstyled>

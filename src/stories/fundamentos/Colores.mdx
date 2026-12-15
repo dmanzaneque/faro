@@ -1,0 +1,30 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { ColoresPrimitivos } from '../Primitivos'
+import { Fondos, Textos, Iconos, BordesColor } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Colores" />
+
+# Colores
+
+Los colores de faro salud. Primero las paletas base (**primitivos**) y después los colores con significado (**semánticos**), que son los que usan las pantallas y los componentes.
+
+## Primitivos
+
+Cinco paletas de 50 (la más clara) a 950 (la más oscura): el gris **slate**, **rojo**, **naranja** y **verde** de Tailwind, y **faro**, la escala de la marca construida a partir de #7C3AED. No tienen clase de Tailwind: se usan solo a través de los semánticos.
+
+<Unstyled>
+  <ColoresPrimitivos />
+</Unstyled>
+
+## Semánticos
+
+Se nombran con la fórmula `[category].[element].[role].[modifier].[state]`: por ejemplo, `color.background.brand.hover` es el **fondo** de la **marca** con el **ratón encima**. Cada uno indica el primitivo al que apunta (→) y su clase de Tailwind, en violeta. Los textos, iconos y bordes enseñan además su contraste con el fondo sobre el que se usan.
+
+<Unstyled>
+  <Fondos />
+  <Textos />
+  <Iconos />
+  <BordesColor />
+</Unstyled>

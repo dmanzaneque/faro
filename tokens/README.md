@@ -23,7 +23,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 - Un component nunca apunta directamente a un primitive ni lleva un valor escrito a mano. Si le falta un semantic, se crea primero el semantic.
 
 ```
-component   button.primary.background.hover
+component   button.background.primary.hover
                │  apunta a
 semantic    color.background.brand.hover
                │  apunta a

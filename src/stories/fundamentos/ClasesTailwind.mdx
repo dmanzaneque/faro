@@ -1,0 +1,8 @@
+import { Meta, Markdown } from '@storybook/addon-docs/blocks'
+import tabla from '../../../docs/tokens.md?raw'
+
+{/* Esta página no guarda datos: lee docs/tokens.md (lo genera npm run tokens) y lo muestra tal cual. */}
+
+<Meta title="Fundamentos/Clases de Tailwind" />
+
+<Markdown>{tabla.replace(/^<!--[\s\S]*?-->\s*/, '')}</Markdown>

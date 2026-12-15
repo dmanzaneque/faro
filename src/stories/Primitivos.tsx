@@ -1,4 +1,4 @@
-// Página de Storybook «Fundamentos/Primitivos».
+// Secciones de los tokens primitivos para las páginas de Fundamentos de Storybook (src/stories/fundamentos/).
 // No guarda ningún valor: lee tokens/tokens.json y lo dibuja.
 // Los estilos que dependen de un token van en `style`, porque el valor sale del archivo.
 import type { CSSProperties, ReactNode } from 'react'
@@ -26,7 +26,7 @@ const sans = (entries<string[]>(tokens['font-family']).find(([k]) => k === 'sans
 function Seccion({ titulo, nota, children }: { titulo: string; nota?: string; children: ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="mb-1 text-2xl font-semibold text-slate-900">{titulo}</h2>
+      <h3 className="mb-1 text-xl font-semibold text-slate-900">{titulo}</h3>
       {nota && <p className="mb-4 text-sm text-slate-600">{nota}</p>}
       {children}
     </section>
@@ -46,7 +46,7 @@ function Colores() {
     <Seccion titulo="Color" nota="Gris slate, rojo, naranja y verde copiados de Tailwind; faro es la escala de la marca, construida a partir de #7C3AED (paso 600).">
       {paletas.map((paleta) => (
         <div key={paleta} className="mb-6">
-          <h3 className="mb-2 text-sm font-semibold text-slate-700">color.{paleta}</h3>
+          <h4 className="mb-2 text-sm font-semibold text-slate-700">color.{paleta}</h4>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
             {entries<Color>(tokens.color[paleta]).map(([paso, t]) => (
               <div key={paso} className="overflow-hidden rounded-lg border border-slate-200">
@@ -205,19 +205,19 @@ function Sombras() {
   const colorMedio = cssColor(colores[colores.length - 1][1].$value)
   return (
     <Seccion titulo="Sombra" nota="Solo hay piezas sueltas: desplazamiento, desenfoque y color. Cada muestra cambia una pieza y deja las otras en un valor medio.">
-      <h3 className="mb-3 text-sm font-semibold text-slate-700">shadow.offset (desplazamiento hacia abajo)</h3>
+      <h4 className="mb-3 text-sm font-semibold text-slate-700">shadow.offset (desplazamiento hacia abajo)</h4>
       <div className="mb-8 flex flex-wrap gap-6">
         {offsets.map(([k, t]) => (
           <MuestraSombra key={k} nombre={`shadow.offset.${k}`} valor={dim(t.$value)} style={{ boxShadow: `0 ${dim(t.$value)} ${medio(blurs)} ${colorMedio}` }} />
         ))}
       </div>
-      <h3 className="mb-3 text-sm font-semibold text-slate-700">shadow.blur (desenfoque)</h3>
+      <h4 className="mb-3 text-sm font-semibold text-slate-700">shadow.blur (desenfoque)</h4>
       <div className="mb-8 flex flex-wrap gap-6">
         {blurs.map(([k, t]) => (
           <MuestraSombra key={k} nombre={`shadow.blur.${k}`} valor={dim(t.$value)} style={{ boxShadow: `0 ${medio(offsets)} ${dim(t.$value)} ${colorMedio}` }} />
         ))}
       </div>
-      <h3 className="mb-3 text-sm font-semibold text-slate-700">shadow.color (negro con transparencia)</h3>
+      <h4 className="mb-3 text-sm font-semibold text-slate-700">shadow.color (negro con transparencia)</h4>
       <div className="flex flex-wrap gap-6">
         {colores.map(([k, t]) => (
           <MuestraSombra key={k} nombre={`shadow.color.${k}`} valor={cssColor(t.$value)} style={{ boxShadow: `0 ${medio(offsets)} ${medio(blurs)} ${cssColor(t.$value)}` }} />
@@ -241,16 +241,12 @@ function Breakpoints() {
   )
 }
 
-export function Primitivos() {
-  return (
-    <div className="text-slate-900">
-      <Colores />
-      <Espaciado />
-      <Radios />
-      <Tipografia />
-      <Bordes />
-      <Sombras />
-      <Breakpoints />
-    </div>
-  )
+export {
+  Colores as ColoresPrimitivos,
+  Espaciado as EspaciadoPrimitivo,
+  Radios as RadiosPrimitivos,
+  Tipografia as TipografiaPrimitiva,
+  Bordes as BordesPrimitivos,
+  Sombras as SombrasPrimitivas,
+  Breakpoints,
 }

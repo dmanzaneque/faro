@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { TipografiaPrimitiva } from '../Primitivos'
+import { TipografiaSemantica } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Tipografía" />
+
+# Tipografía
+
+La letra de faro salud es **Nunito Sans**.
+
+## Semánticos
+
+Seis estilos de texto: **display**, **heading**, **title**, **body**, **label** y **caption**. Cada uno junta un tamaño, un interlineado y un grosor, y se aplica con una sola clase (`text-heading`, `text-body`…). El interlineado siempre es una medida fija de la escala, nunca una proporción, para que coincida con Figma.
+
+<Unstyled>
+  <TipografiaSemantica />
+</Unstyled>
+
+## Primitivos
+
+Las piezas con las que se montan los estilos: familias, tamaños, grosores e interlineados. No tienen clase de Tailwind propia.
+
+<Unstyled>
+  <TipografiaPrimitiva />
+</Unstyled>

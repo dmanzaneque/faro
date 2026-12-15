@@ -209,7 +209,8 @@ const tituloGrupo = { color: 'Colores', text: 'Estilos de texto', spacing: 'Espa
 let themeCss = `/* ${AVISO} */\n\n/*\n  Convierte los tokens semantic y de componente en clases de Tailwind.\n  «inline» hace que cada clase use directamente la variable de tokens.css.\n  Al lado de cada línea va la clase principal que crea.\n*/\n@theme inline {\n`
 for (const g of ordenGrupos) {
   themeCss += `  /* ${tituloGrupo[g]} */\n`
-  for (const [, linea, clase] of lineasTheme.filter(([x]) => x === g)) themeCss += `  ${linea} /* ${clase} */\n`
+  // El comentario con la clase va al final de la primera línea (la que apunta al token principal).
+  for (const [, linea, clase] of lineasTheme.filter(([x]) => x === g)) themeCss += `  ${linea.replace(';', `; /* ${clase} */`)}\n`
   if (g !== ordenGrupos.at(-1)) themeCss += '\n'
 }
 themeCss += '}\n\n/* Grosores de borde: Tailwind no tiene una escala con nombre, así que se crean aquí. */\n' + utilidades.join('\n\n') + '\n'

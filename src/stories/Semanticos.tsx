@@ -1,4 +1,4 @@
-// Página de Storybook «Fundamentos/Semánticos».
+// Secciones de los tokens semantic para las páginas de Fundamentos de Storybook (src/stories/fundamentos/).
 // No guarda ningún valor: lee tokens/tokens.json, sigue cada alias hasta su primitivo y lo dibuja.
 // Los estilos que dependen de un token van en `style`, porque el valor sale del archivo.
 import type { CSSProperties, ReactNode } from 'react'
@@ -27,7 +27,7 @@ const sans = resolver<string[]>(token('font-family.sans').$value).join(', ')
 function Seccion({ titulo, nota, children }: { titulo: string; nota?: ReactNode; children: ReactNode }) {
   return (
     <section className="mb-12">
-      <h2 className="mb-1 text-2xl font-semibold text-slate-900">{titulo}</h2>
+      <h3 className="mb-1 text-xl font-semibold text-slate-900">{titulo}</h3>
       {nota && <p className="mb-4 text-sm text-slate-600">{nota}</p>}
       {children}
     </section>
@@ -317,25 +317,22 @@ function Elevaciones() {
   )
 }
 
-export function Semanticos() {
-  return (
-    <div className="text-slate-900">
-      <Fondos />
-      <Primeros grupo="text" titulo="Textos." minimo={4.5} muestra={() => <span className="text-base font-semibold">Tu próxima cita</span>} />
-      <Primeros
-        grupo="icon"
-        titulo="Iconos."
-        minimo={3}
-        muestra={(c) => (
-<IconHeartbeat size={24} color={c} aria-hidden="true" />
-        )}
-      />
-      <Bordes />
-      <Tipografia />
-      <Espacios />
-      <Radios />
-      <Grosores />
-      <Elevaciones />
-    </div>
-  )
+function Textos() {
+  return <Primeros grupo="text" titulo="Textos." minimo={4.5} muestra={() => <span className="text-base font-semibold">Tu próxima cita</span>} />
+}
+
+function Iconos() {
+  return <Primeros grupo="icon" titulo="Iconos." minimo={3} muestra={(c) => <IconHeartbeat size={24} color={c} aria-hidden="true" />} />
+}
+
+export {
+  Fondos,
+  Textos,
+  Iconos,
+  Bordes as BordesColor,
+  Tipografia as TipografiaSemantica,
+  Espacios,
+  Radios as RadiosSemanticos,
+  Grosores,
+  Elevaciones,
 }

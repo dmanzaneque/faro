@@ -114,54 +114,54 @@
   --color-badge-border-focus: var(--faro-badge-border-focus); /* outline-badge-border-focus */
 
   /* Estilos de texto */
-  --text-display: var(--faro-typography-display-font-size);
+  --text-display: var(--faro-typography-display-font-size); /* text-display */
   --text-display--line-height: var(--faro-typography-display-line-height);
-  --text-display--font-weight: var(--faro-typography-display-font-weight); /* text-display */
-  --text-heading: var(--faro-typography-heading-font-size);
+  --text-display--font-weight: var(--faro-typography-display-font-weight);
+  --text-heading: var(--faro-typography-heading-font-size); /* text-heading */
   --text-heading--line-height: var(--faro-typography-heading-line-height);
-  --text-heading--font-weight: var(--faro-typography-heading-font-weight); /* text-heading */
-  --text-title: var(--faro-typography-title-font-size);
+  --text-heading--font-weight: var(--faro-typography-heading-font-weight);
+  --text-title: var(--faro-typography-title-font-size); /* text-title */
   --text-title--line-height: var(--faro-typography-title-line-height);
-  --text-title--font-weight: var(--faro-typography-title-font-weight); /* text-title */
-  --text-body: var(--faro-typography-body-font-size);
+  --text-title--font-weight: var(--faro-typography-title-font-weight);
+  --text-body: var(--faro-typography-body-font-size); /* text-body */
   --text-body--line-height: var(--faro-typography-body-line-height);
-  --text-body--font-weight: var(--faro-typography-body-font-weight); /* text-body */
-  --text-label: var(--faro-typography-label-font-size);
+  --text-body--font-weight: var(--faro-typography-body-font-weight);
+  --text-label: var(--faro-typography-label-font-size); /* text-label */
   --text-label--line-height: var(--faro-typography-label-line-height);
-  --text-label--font-weight: var(--faro-typography-label-font-weight); /* text-label */
-  --text-caption: var(--faro-typography-caption-font-size);
+  --text-label--font-weight: var(--faro-typography-label-font-weight);
+  --text-caption: var(--faro-typography-caption-font-size); /* text-caption */
   --text-caption--line-height: var(--faro-typography-caption-line-height);
-  --text-caption--font-weight: var(--faro-typography-caption-font-weight); /* text-caption */
-  --text-button-typography-sm: var(--faro-button-typography-sm-font-size);
+  --text-caption--font-weight: var(--faro-typography-caption-font-weight);
+  --text-button-typography-sm: var(--faro-button-typography-sm-font-size); /* text-button-typography-sm */
   --text-button-typography-sm--line-height: var(--faro-button-typography-sm-line-height);
-  --text-button-typography-sm--font-weight: var(--faro-button-typography-sm-font-weight); /* text-button-typography-sm */
-  --text-button-typography-md: var(--faro-button-typography-md-font-size);
+  --text-button-typography-sm--font-weight: var(--faro-button-typography-sm-font-weight);
+  --text-button-typography-md: var(--faro-button-typography-md-font-size); /* text-button-typography-md */
   --text-button-typography-md--line-height: var(--faro-button-typography-md-line-height);
-  --text-button-typography-md--font-weight: var(--faro-button-typography-md-font-weight); /* text-button-typography-md */
-  --text-button-typography-lg: var(--faro-button-typography-lg-font-size);
+  --text-button-typography-md--font-weight: var(--faro-button-typography-md-font-weight);
+  --text-button-typography-lg: var(--faro-button-typography-lg-font-size); /* text-button-typography-lg */
   --text-button-typography-lg--line-height: var(--faro-button-typography-lg-line-height);
-  --text-button-typography-lg--font-weight: var(--faro-button-typography-lg-font-weight); /* text-button-typography-lg */
-  --text-input-typography: var(--faro-input-typography-font-size);
+  --text-button-typography-lg--font-weight: var(--faro-button-typography-lg-font-weight);
+  --text-input-typography: var(--faro-input-typography-font-size); /* text-input-typography */
   --text-input-typography--line-height: var(--faro-input-typography-line-height);
-  --text-input-typography--font-weight: var(--faro-input-typography-font-weight); /* text-input-typography */
-  --text-input-label-typography: var(--faro-input-label-typography-font-size);
+  --text-input-typography--font-weight: var(--faro-input-typography-font-weight);
+  --text-input-label-typography: var(--faro-input-label-typography-font-size); /* text-input-label-typography */
   --text-input-label-typography--line-height: var(--faro-input-label-typography-line-height);
-  --text-input-label-typography--font-weight: var(--faro-input-label-typography-font-weight); /* text-input-label-typography */
-  --text-input-message-typography: var(--faro-input-message-typography-font-size);
+  --text-input-label-typography--font-weight: var(--faro-input-label-typography-font-weight);
+  --text-input-message-typography: var(--faro-input-message-typography-font-size); /* text-input-message-typography */
   --text-input-message-typography--line-height: var(--faro-input-message-typography-line-height);
-  --text-input-message-typography--font-weight: var(--faro-input-message-typography-font-weight); /* text-input-message-typography */
-  --text-card-title-typography: var(--faro-card-title-typography-font-size);
+  --text-input-message-typography--font-weight: var(--faro-input-message-typography-font-weight);
+  --text-card-title-typography: var(--faro-card-title-typography-font-size); /* text-card-title-typography */
   --text-card-title-typography--line-height: var(--faro-card-title-typography-line-height);
-  --text-card-title-typography--font-weight: var(--faro-card-title-typography-font-weight); /* text-card-title-typography */
-  --text-card-typography: var(--faro-card-typography-font-size);
+  --text-card-title-typography--font-weight: var(--faro-card-title-typography-font-weight);
+  --text-card-typography: var(--faro-card-typography-font-size); /* text-card-typography */
   --text-card-typography--line-height: var(--faro-card-typography-line-height);
-  --text-card-typography--font-weight: var(--faro-card-typography-font-weight); /* text-card-typography */
-  --text-badge-typography-sm: var(--faro-badge-typography-sm-font-size);
+  --text-card-typography--font-weight: var(--faro-card-typography-font-weight);
+  --text-badge-typography-sm: var(--faro-badge-typography-sm-font-size); /* text-badge-typography-sm */
   --text-badge-typography-sm--line-height: var(--faro-badge-typography-sm-line-height);
-  --text-badge-typography-sm--font-weight: var(--faro-badge-typography-sm-font-weight); /* text-badge-typography-sm */
-  --text-badge-typography-md: var(--faro-badge-typography-md-font-size);
+  --text-badge-typography-sm--font-weight: var(--faro-badge-typography-sm-font-weight);
+  --text-badge-typography-md: var(--faro-badge-typography-md-font-size); /* text-badge-typography-md */
   --text-badge-typography-md--line-height: var(--faro-badge-typography-md-line-height);
-  --text-badge-typography-md--font-weight: var(--faro-badge-typography-md-font-weight); /* text-badge-typography-md */
+  --text-badge-typography-md--font-weight: var(--faro-badge-typography-md-font-weight);
 
   /* Espacios */
   --spacing-space-none: var(--faro-space-none); /* p-space-none */

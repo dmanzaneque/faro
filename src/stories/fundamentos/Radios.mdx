@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { RadiosPrimitivos } from '../Primitivos'
+import { RadiosSemanticos } from '../Semanticos'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Radios" />
+
+# Radios
+
+Lo redondeadas que son las esquinas.
+
+## Semánticos
+
+Seis tallas, de `none` (esquinas rectas) a `full` (forma de píldora o círculo). Se aplican con `rounded-radius-…`.
+
+<Unstyled>
+  <RadiosSemanticos />
+</Unstyled>
+
+## Primitivos
+
+La misma escala que el espaciado: **100 son 4px**. `pill` es el radio máximo. No tienen clase de Tailwind propia.
+
+<Unstyled>
+  <RadiosPrimitivos />
+</Unstyled>

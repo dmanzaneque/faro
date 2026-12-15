@@ -16,9 +16,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
   variant?: CardVariant
 }
 
+// Todas las clases salen de los tokens del componente (card.* en tokens/tokens.json).
 const variantClasses: Record<CardVariant, string> = {
-  outlined: 'border border-gray-200',
-  elevated: 'shadow-md',
+  outlined: 'border-width-default border-card-border',
+  elevated: 'shadow-card-elevation',
 }
 
 export function Card({
@@ -36,28 +37,28 @@ export function Card({
   return (
     <div
       className={[
-        'flex flex-col gap-4 rounded-xl bg-white p-6 text-gray-900',
+        'flex flex-col gap-card-gap rounded-card-radius bg-card-background p-card-padding text-card-text',
         variantClasses[variant],
         className,
       ].join(' ')}
       {...rest}
     >
       {hasHeader && (
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-card-header-gap">
           {IconComponent && (
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <IconComponent size={22} aria-hidden="true" />
+            <span className="flex shrink-0 items-center justify-center rounded-card-icon-radius bg-card-icon-background p-card-icon-padding text-card-icon-color">
+              <IconComponent size={24} aria-hidden="true" />
             </span>
           )}
-          <div className="flex flex-col gap-1">
-            {title && <h3 className="text-lg font-semibold">{title}</h3>}
-            {description && <p className="text-sm text-gray-600">{description}</p>}
+          <div className="flex flex-col gap-card-header-text-gap">
+            {title && <h3 className="text-card-title-typography">{title}</h3>}
+            {description && <p className="text-card-typography text-card-text-description">{description}</p>}
           </div>
         </div>
       )}
-      {children && <div className="text-sm text-gray-700">{children}</div>}
+      {children && <div className="text-card-typography">{children}</div>}
       {footer && (
-        <div className="flex items-center gap-2 border-t border-gray-200 pt-4">
+        <div className="flex items-center gap-card-footer-gap border-t border-card-border pt-card-footer-padding-top">
           {footer}
         </div>
       )}

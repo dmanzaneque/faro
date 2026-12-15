@@ -9,6 +9,7 @@ import {
   type Shadow,
   type Token,
   aplanar,
+  clases,
   contraste,
   cssColor,
   dim,
@@ -45,6 +46,13 @@ function Alias({ valor, extra }: { valor: string; extra?: string }) {
       {extra && <> · {extra}</>}
     </span>
   )
+}
+
+/** La clase o clases de Tailwind del token. */
+function Clase({ ruta }: { ruta: string }) {
+  const lista = clases(ruta)
+  if (!lista.length) return null
+  return <code className="block font-mono text-xs break-all text-violet-700">{lista.join(' · ')}</code>
 }
 
 function Ratio({ valor, minimo }: { valor: number; minimo: number }) {
@@ -90,6 +98,7 @@ function Fondos() {
               <div className="p-2">
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
               </div>
             </div>
           )
@@ -115,6 +124,7 @@ function Primeros({ grupo, titulo, minimo, muestra }: { grupo: 'text' | 'icon'; 
               <div className="p-2">
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
                 <span className="block font-mono text-xs text-slate-500">sobre color.background.{bg}</span>
                 {!nombre.endsWith('disabled') && <Ratio valor={contraste(c, fondo(bg))} minimo={minimo} />}
               </div>
@@ -144,6 +154,7 @@ function Bordes() {
               <div>
                 <Nombre>{ruta}</Nombre>
                 <Alias valor={t.$value as string} extra={c.hex} />
+                <Clase ruta={ruta} />
                 {nombre !== 'neutral' && <Ratio valor={contraste(c, fondo('neutral'))} minimo={3} />}
               </div>
             </div>
@@ -167,6 +178,7 @@ function Tipografia() {
           <div key={k} className="grid grid-cols-[16rem_1fr] items-center gap-6 border-b border-slate-100 py-4">
             <div>
               <Nombre>typography.{k}</Nombre>
+              <Clase ruta={`typography.${k}.font-size`} />
               {(['font-size', 'line-height', 'font-weight'] as const).map((p) => (
                 <Alias key={p} valor={`${p}: ${g[p].$value}`} />
               ))}
@@ -199,6 +211,7 @@ function Fila({ nombre, valor, extra, children }: { nombre: string; valor: strin
       <div>
         <Nombre>{nombre}</Nombre>
         <Alias valor={valor} extra={extra} />
+        <Clase ruta={nombre} />
       </div>
       <div className="min-w-0">{children}</div>
     </div>
@@ -227,6 +240,7 @@ function Caja({ nombre, valor, extra, style }: { nombre: string; valor: string; 
       <div>
         <Nombre>{nombre}</Nombre>
         <Alias valor={valor} extra={extra} />
+        <Clase ruta={nombre} />
       </div>
     </div>
   )
@@ -289,6 +303,7 @@ function Elevaciones() {
                 <div className="h-24 rounded-xl bg-white" style={{ boxShadow: sombra }} />
                 <div>
                   <Nombre>elevation.{k}</Nombre>
+                  <Clase ruta={`elevation.${k}`} />
                   {(['offsetX', 'offsetY', 'blur', 'spread', 'color'] as const).map((p) => (
                     <Alias key={p} valor={`${p}: ${v[p]}`} />
                   ))}

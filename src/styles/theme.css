@@ -1,0 +1,265 @@
+/* Archivo generado por scripts/build-tokens.mjs a partir de tokens/tokens.json. No lo edites a mano: cambia tokens.json y ejecuta npm run tokens. */
+
+/*
+  Convierte los tokens semantic y de componente en clases de Tailwind.
+  «inline» hace que cada clase use directamente la variable de tokens.css.
+  Al lado de cada línea va la clase principal que crea.
+*/
+@theme inline {
+  /* Colores */
+  --color-background-neutral: var(--faro-color-background-neutral); /* bg-background-neutral */
+  --color-background-neutral-subtle: var(--faro-color-background-neutral-subtle); /* bg-background-neutral-subtle */
+  --color-background-neutral-strong: var(--faro-color-background-neutral-strong); /* bg-background-neutral-strong */
+  --color-background-neutral-inverted: var(--faro-color-background-neutral-inverted); /* bg-background-neutral-inverted */
+  --color-background-neutral-hover: var(--faro-color-background-neutral-hover); /* bg-background-neutral-hover */
+  --color-background-neutral-pressed: var(--faro-color-background-neutral-pressed); /* bg-background-neutral-pressed */
+  --color-background-neutral-disabled: var(--faro-color-background-neutral-disabled); /* bg-background-neutral-disabled */
+  --color-background-brand: var(--faro-color-background-brand); /* bg-background-brand */
+  --color-background-brand-subtle: var(--faro-color-background-brand-subtle); /* bg-background-brand-subtle */
+  --color-background-brand-hover: var(--faro-color-background-brand-hover); /* bg-background-brand-hover */
+  --color-background-brand-pressed: var(--faro-color-background-brand-pressed); /* bg-background-brand-pressed */
+  --color-background-info: var(--faro-color-background-info); /* bg-background-info */
+  --color-background-info-subtle: var(--faro-color-background-info-subtle); /* bg-background-info-subtle */
+  --color-background-success: var(--faro-color-background-success); /* bg-background-success */
+  --color-background-success-subtle: var(--faro-color-background-success-subtle); /* bg-background-success-subtle */
+  --color-background-warning: var(--faro-color-background-warning); /* bg-background-warning */
+  --color-background-warning-subtle: var(--faro-color-background-warning-subtle); /* bg-background-warning-subtle */
+  --color-background-error: var(--faro-color-background-error); /* bg-background-error */
+  --color-background-error-subtle: var(--faro-color-background-error-subtle); /* bg-background-error-subtle */
+  --color-background-error-hover: var(--faro-color-background-error-hover); /* bg-background-error-hover */
+  --color-background-error-pressed: var(--faro-color-background-error-pressed); /* bg-background-error-pressed */
+  --color-text-neutral: var(--faro-color-text-neutral); /* text-text-neutral */
+  --color-text-neutral-subtle: var(--faro-color-text-neutral-subtle); /* text-text-neutral-subtle */
+  --color-text-neutral-inverted: var(--faro-color-text-neutral-inverted); /* text-text-neutral-inverted */
+  --color-text-neutral-disabled: var(--faro-color-text-neutral-disabled); /* text-text-neutral-disabled */
+  --color-text-brand: var(--faro-color-text-brand); /* text-text-brand */
+  --color-text-brand-inverted: var(--faro-color-text-brand-inverted); /* text-text-brand-inverted */
+  --color-text-info: var(--faro-color-text-info); /* text-text-info */
+  --color-text-info-inverted: var(--faro-color-text-info-inverted); /* text-text-info-inverted */
+  --color-text-success: var(--faro-color-text-success); /* text-text-success */
+  --color-text-success-inverted: var(--faro-color-text-success-inverted); /* text-text-success-inverted */
+  --color-text-warning: var(--faro-color-text-warning); /* text-text-warning */
+  --color-text-warning-inverted: var(--faro-color-text-warning-inverted); /* text-text-warning-inverted */
+  --color-text-error: var(--faro-color-text-error); /* text-text-error */
+  --color-text-error-inverted: var(--faro-color-text-error-inverted); /* text-text-error-inverted */
+  --color-icon-neutral: var(--faro-color-icon-neutral); /* text-icon-neutral */
+  --color-icon-neutral-subtle: var(--faro-color-icon-neutral-subtle); /* text-icon-neutral-subtle */
+  --color-icon-neutral-inverted: var(--faro-color-icon-neutral-inverted); /* text-icon-neutral-inverted */
+  --color-icon-neutral-disabled: var(--faro-color-icon-neutral-disabled); /* text-icon-neutral-disabled */
+  --color-icon-brand: var(--faro-color-icon-brand); /* text-icon-brand */
+  --color-icon-brand-inverted: var(--faro-color-icon-brand-inverted); /* text-icon-brand-inverted */
+  --color-icon-info: var(--faro-color-icon-info); /* text-icon-info */
+  --color-icon-info-inverted: var(--faro-color-icon-info-inverted); /* text-icon-info-inverted */
+  --color-icon-success: var(--faro-color-icon-success); /* text-icon-success */
+  --color-icon-success-inverted: var(--faro-color-icon-success-inverted); /* text-icon-success-inverted */
+  --color-icon-warning: var(--faro-color-icon-warning); /* text-icon-warning */
+  --color-icon-warning-inverted: var(--faro-color-icon-warning-inverted); /* text-icon-warning-inverted */
+  --color-icon-error: var(--faro-color-icon-error); /* text-icon-error */
+  --color-icon-error-inverted: var(--faro-color-icon-error-inverted); /* text-icon-error-inverted */
+  --color-border-neutral: var(--faro-color-border-neutral); /* border-border-neutral */
+  --color-border-neutral-strong: var(--faro-color-border-neutral-strong); /* border-border-neutral-strong */
+  --color-border-brand: var(--faro-color-border-brand); /* border-border-brand */
+  --color-border-info: var(--faro-color-border-info); /* border-border-info */
+  --color-border-success: var(--faro-color-border-success); /* border-border-success */
+  --color-border-warning: var(--faro-color-border-warning); /* border-border-warning */
+  --color-border-error: var(--faro-color-border-error); /* border-border-error */
+  --color-border-focus: var(--faro-color-border-focus); /* outline-border-focus */
+  --color-button-background-primary: var(--faro-button-background-primary); /* bg-button-background-primary */
+  --color-button-background-primary-hover: var(--faro-button-background-primary-hover); /* bg-button-background-primary-hover */
+  --color-button-background-primary-pressed: var(--faro-button-background-primary-pressed); /* bg-button-background-primary-pressed */
+  --color-button-background-secondary: var(--faro-button-background-secondary); /* bg-button-background-secondary */
+  --color-button-background-secondary-hover: var(--faro-button-background-secondary-hover); /* bg-button-background-secondary-hover */
+  --color-button-background-secondary-pressed: var(--faro-button-background-secondary-pressed); /* bg-button-background-secondary-pressed */
+  --color-button-background-ghost-hover: var(--faro-button-background-ghost-hover); /* bg-button-background-ghost-hover */
+  --color-button-background-ghost-pressed: var(--faro-button-background-ghost-pressed); /* bg-button-background-ghost-pressed */
+  --color-button-background-danger: var(--faro-button-background-danger); /* bg-button-background-danger */
+  --color-button-background-danger-hover: var(--faro-button-background-danger-hover); /* bg-button-background-danger-hover */
+  --color-button-background-danger-pressed: var(--faro-button-background-danger-pressed); /* bg-button-background-danger-pressed */
+  --color-button-background-disabled: var(--faro-button-background-disabled); /* bg-button-background-disabled */
+  --color-button-text-primary: var(--faro-button-text-primary); /* text-button-text-primary */
+  --color-button-text-secondary: var(--faro-button-text-secondary); /* text-button-text-secondary */
+  --color-button-text-ghost: var(--faro-button-text-ghost); /* text-button-text-ghost */
+  --color-button-text-danger: var(--faro-button-text-danger); /* text-button-text-danger */
+  --color-button-text-disabled: var(--faro-button-text-disabled); /* text-button-text-disabled */
+  --color-button-border-secondary: var(--faro-button-border-secondary); /* border-button-border-secondary */
+  --color-button-border-focus: var(--faro-button-border-focus); /* outline-button-border-focus */
+  --color-input-background: var(--faro-input-background); /* bg-input-background */
+  --color-input-background-disabled: var(--faro-input-background-disabled); /* bg-input-background-disabled */
+  --color-input-text: var(--faro-input-text); /* text-input-text */
+  --color-input-text-placeholder: var(--faro-input-text-placeholder); /* text-input-text-placeholder */
+  --color-input-text-disabled: var(--faro-input-text-disabled); /* text-input-text-disabled */
+  --color-input-text-label: var(--faro-input-text-label); /* text-input-text-label */
+  --color-input-text-hint: var(--faro-input-text-hint); /* text-input-text-hint */
+  --color-input-text-error: var(--faro-input-text-error); /* text-input-text-error */
+  --color-input-icon: var(--faro-input-icon); /* text-input-icon */
+  --color-input-border: var(--faro-input-border); /* border-input-border */
+  --color-input-border-error: var(--faro-input-border-error); /* border-input-border-error */
+  --color-input-border-focus: var(--faro-input-border-focus); /* outline-input-border-focus */
+  --color-card-background: var(--faro-card-background); /* bg-card-background */
+  --color-card-text: var(--faro-card-text); /* text-card-text */
+  --color-card-text-description: var(--faro-card-text-description); /* text-card-text-description */
+  --color-card-border: var(--faro-card-border); /* border-card-border */
+  --color-card-icon-background: var(--faro-card-icon-background); /* bg-card-icon-background */
+  --color-card-icon-color: var(--faro-card-icon-color); /* text-card-icon-color */
+  --color-badge-background-neutral: var(--faro-badge-background-neutral); /* bg-badge-background-neutral */
+  --color-badge-background-info: var(--faro-badge-background-info); /* bg-badge-background-info */
+  --color-badge-background-success: var(--faro-badge-background-success); /* bg-badge-background-success */
+  --color-badge-background-warning: var(--faro-badge-background-warning); /* bg-badge-background-warning */
+  --color-badge-background-danger: var(--faro-badge-background-danger); /* bg-badge-background-danger */
+  --color-badge-text-neutral: var(--faro-badge-text-neutral); /* text-badge-text-neutral */
+  --color-badge-text-info: var(--faro-badge-text-info); /* text-badge-text-info */
+  --color-badge-text-success: var(--faro-badge-text-success); /* text-badge-text-success */
+  --color-badge-text-warning: var(--faro-badge-text-warning); /* text-badge-text-warning */
+  --color-badge-text-danger: var(--faro-badge-text-danger); /* text-badge-text-danger */
+  --color-badge-border-focus: var(--faro-badge-border-focus); /* outline-badge-border-focus */
+
+  /* Estilos de texto */
+  --text-display: var(--faro-typography-display-font-size);
+  --text-display--line-height: var(--faro-typography-display-line-height);
+  --text-display--font-weight: var(--faro-typography-display-font-weight); /* text-display */
+  --text-heading: var(--faro-typography-heading-font-size);
+  --text-heading--line-height: var(--faro-typography-heading-line-height);
+  --text-heading--font-weight: var(--faro-typography-heading-font-weight); /* text-heading */
+  --text-title: var(--faro-typography-title-font-size);
+  --text-title--line-height: var(--faro-typography-title-line-height);
+  --text-title--font-weight: var(--faro-typography-title-font-weight); /* text-title */
+  --text-body: var(--faro-typography-body-font-size);
+  --text-body--line-height: var(--faro-typography-body-line-height);
+  --text-body--font-weight: var(--faro-typography-body-font-weight); /* text-body */
+  --text-label: var(--faro-typography-label-font-size);
+  --text-label--line-height: var(--faro-typography-label-line-height);
+  --text-label--font-weight: var(--faro-typography-label-font-weight); /* text-label */
+  --text-caption: var(--faro-typography-caption-font-size);
+  --text-caption--line-height: var(--faro-typography-caption-line-height);
+  --text-caption--font-weight: var(--faro-typography-caption-font-weight); /* text-caption */
+  --text-button-typography-sm: var(--faro-button-typography-sm-font-size);
+  --text-button-typography-sm--line-height: var(--faro-button-typography-sm-line-height);
+  --text-button-typography-sm--font-weight: var(--faro-button-typography-sm-font-weight); /* text-button-typography-sm */
+  --text-button-typography-md: var(--faro-button-typography-md-font-size);
+  --text-button-typography-md--line-height: var(--faro-button-typography-md-line-height);
+  --text-button-typography-md--font-weight: var(--faro-button-typography-md-font-weight); /* text-button-typography-md */
+  --text-button-typography-lg: var(--faro-button-typography-lg-font-size);
+  --text-button-typography-lg--line-height: var(--faro-button-typography-lg-line-height);
+  --text-button-typography-lg--font-weight: var(--faro-button-typography-lg-font-weight); /* text-button-typography-lg */
+  --text-input-typography: var(--faro-input-typography-font-size);
+  --text-input-typography--line-height: var(--faro-input-typography-line-height);
+  --text-input-typography--font-weight: var(--faro-input-typography-font-weight); /* text-input-typography */
+  --text-input-label-typography: var(--faro-input-label-typography-font-size);
+  --text-input-label-typography--line-height: var(--faro-input-label-typography-line-height);
+  --text-input-label-typography--font-weight: var(--faro-input-label-typography-font-weight); /* text-input-label-typography */
+  --text-input-message-typography: var(--faro-input-message-typography-font-size);
+  --text-input-message-typography--line-height: var(--faro-input-message-typography-line-height);
+  --text-input-message-typography--font-weight: var(--faro-input-message-typography-font-weight); /* text-input-message-typography */
+  --text-card-title-typography: var(--faro-card-title-typography-font-size);
+  --text-card-title-typography--line-height: var(--faro-card-title-typography-line-height);
+  --text-card-title-typography--font-weight: var(--faro-card-title-typography-font-weight); /* text-card-title-typography */
+  --text-card-typography: var(--faro-card-typography-font-size);
+  --text-card-typography--line-height: var(--faro-card-typography-line-height);
+  --text-card-typography--font-weight: var(--faro-card-typography-font-weight); /* text-card-typography */
+  --text-badge-typography-sm: var(--faro-badge-typography-sm-font-size);
+  --text-badge-typography-sm--line-height: var(--faro-badge-typography-sm-line-height);
+  --text-badge-typography-sm--font-weight: var(--faro-badge-typography-sm-font-weight); /* text-badge-typography-sm */
+  --text-badge-typography-md: var(--faro-badge-typography-md-font-size);
+  --text-badge-typography-md--line-height: var(--faro-badge-typography-md-line-height);
+  --text-badge-typography-md--font-weight: var(--faro-badge-typography-md-font-weight); /* text-badge-typography-md */
+
+  /* Espacios */
+  --spacing-space-none: var(--faro-space-none); /* p-space-none */
+  --spacing-space-2xs: var(--faro-space-2xs); /* p-space-2xs */
+  --spacing-space-xs: var(--faro-space-xs); /* p-space-xs */
+  --spacing-space-sm: var(--faro-space-sm); /* p-space-sm */
+  --spacing-space-md: var(--faro-space-md); /* p-space-md */
+  --spacing-space-lg: var(--faro-space-lg); /* p-space-lg */
+  --spacing-space-xl: var(--faro-space-xl); /* p-space-xl */
+  --spacing-space-2xl: var(--faro-space-2xl); /* p-space-2xl */
+  --spacing-space-3xl: var(--faro-space-3xl); /* p-space-3xl */
+  --spacing-space-4xl: var(--faro-space-4xl); /* p-space-4xl */
+  --spacing-button-padding-x-sm: var(--faro-button-padding-x-sm); /* px-button-padding-x-sm */
+  --spacing-button-padding-x-md: var(--faro-button-padding-x-md); /* px-button-padding-x-md */
+  --spacing-button-padding-x-lg: var(--faro-button-padding-x-lg); /* px-button-padding-x-lg */
+  --spacing-button-padding-y-sm: var(--faro-button-padding-y-sm); /* py-button-padding-y-sm */
+  --spacing-button-padding-y-md: var(--faro-button-padding-y-md); /* py-button-padding-y-md */
+  --spacing-button-padding-y-lg: var(--faro-button-padding-y-lg); /* py-button-padding-y-lg */
+  --spacing-button-gap-sm: var(--faro-button-gap-sm); /* gap-button-gap-sm */
+  --spacing-button-gap-md: var(--faro-button-gap-md); /* gap-button-gap-md */
+  --spacing-button-gap-lg: var(--faro-button-gap-lg); /* gap-button-gap-lg */
+  --spacing-input-padding-x: var(--faro-input-padding-x); /* px-input-padding-x */
+  --spacing-input-padding-y-sm: var(--faro-input-padding-y-sm); /* py-input-padding-y-sm */
+  --spacing-input-padding-y-md: var(--faro-input-padding-y-md); /* py-input-padding-y-md */
+  --spacing-input-padding-y-lg: var(--faro-input-padding-y-lg); /* py-input-padding-y-lg */
+  --spacing-input-padding-icon: var(--faro-input-padding-icon); /* pl-input-padding-icon */
+  --spacing-input-icon-offset: var(--faro-input-icon-offset); /* left-input-icon-offset */
+  --spacing-input-gap: var(--faro-input-gap); /* gap-input-gap */
+  --spacing-card-padding: var(--faro-card-padding); /* p-card-padding */
+  --spacing-card-gap: var(--faro-card-gap); /* gap-card-gap */
+  --spacing-card-header-gap: var(--faro-card-header-gap); /* gap-card-header-gap */
+  --spacing-card-header-text-gap: var(--faro-card-header-text-gap); /* gap-card-header-text-gap */
+  --spacing-card-icon-padding: var(--faro-card-icon-padding); /* p-card-icon-padding */
+  --spacing-card-footer-gap: var(--faro-card-footer-gap); /* gap-card-footer-gap */
+  --spacing-card-footer-padding-top: var(--faro-card-footer-padding-top); /* pt-card-footer-padding-top */
+  --spacing-badge-padding-x-sm: var(--faro-badge-padding-x-sm); /* px-badge-padding-x-sm */
+  --spacing-badge-padding-x-md: var(--faro-badge-padding-x-md); /* px-badge-padding-x-md */
+  --spacing-badge-padding-y-sm: var(--faro-badge-padding-y-sm); /* py-badge-padding-y-sm */
+  --spacing-badge-padding-y-md: var(--faro-badge-padding-y-md); /* py-badge-padding-y-md */
+  --spacing-badge-gap-sm: var(--faro-badge-gap-sm); /* gap-badge-gap-sm */
+  --spacing-badge-gap-md: var(--faro-badge-gap-md); /* gap-badge-gap-md */
+
+  /* Radios */
+  --radius-radius-none: var(--faro-radius-none); /* rounded-radius-none */
+  --radius-radius-sm: var(--faro-radius-sm); /* rounded-radius-sm */
+  --radius-radius-md: var(--faro-radius-md); /* rounded-radius-md */
+  --radius-radius-lg: var(--faro-radius-lg); /* rounded-radius-lg */
+  --radius-radius-xl: var(--faro-radius-xl); /* rounded-radius-xl */
+  --radius-radius-full: var(--faro-radius-full); /* rounded-radius-full */
+  --radius-button-radius: var(--faro-button-radius); /* rounded-button-radius */
+  --radius-input-radius: var(--faro-input-radius); /* rounded-input-radius */
+  --radius-card-radius: var(--faro-card-radius); /* rounded-card-radius */
+  --radius-card-icon-radius: var(--faro-card-icon-radius); /* rounded-card-icon-radius */
+  --radius-badge-radius: var(--faro-badge-radius); /* rounded-badge-radius */
+
+  /* Sombras */
+  --shadow-elevation-sm: var(--faro-elevation-sm); /* shadow-elevation-sm */
+  --shadow-elevation-md: var(--faro-elevation-md); /* shadow-elevation-md */
+  --shadow-elevation-lg: var(--faro-elevation-lg); /* shadow-elevation-lg */
+  --shadow-card-elevation: var(--faro-card-elevation); /* shadow-card-elevation */
+}
+
+/* Grosores de borde: Tailwind no tiene una escala con nombre, así que se crean aquí. */
+@utility border-width-default {
+  border-width: var(--faro-border-width-default);
+}
+
+@utility outline-width-default {
+  outline-style: solid;
+  outline-width: var(--faro-border-width-default);
+}
+
+@utility outline-offset-default {
+  outline-offset: var(--faro-border-width-default);
+}
+
+@utility border-width-strong {
+  border-width: var(--faro-border-width-strong);
+}
+
+@utility outline-width-strong {
+  outline-style: solid;
+  outline-width: var(--faro-border-width-strong);
+}
+
+@utility outline-offset-strong {
+  outline-offset: var(--faro-border-width-strong);
+}
+
+@utility border-width-focus {
+  border-width: var(--faro-border-width-focus);
+}
+
+@utility outline-width-focus {
+  outline-style: solid;
+  outline-width: var(--faro-border-width-focus);
+}
+
+@utility outline-offset-focus {
+  outline-offset: var(--faro-border-width-focus);
+}

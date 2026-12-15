@@ -1,6 +1,7 @@
 // Utilidades compartidas por las páginas de Fundamentos de Storybook.
 // Leen tokens/tokens.json tal cual: no guardan ningún valor.
 import raw from '../../tokens/tokens.json?raw'
+import theme from '../styles/theme.css?raw'
 
 export type Dimension = { value: number; unit: string }
 export type Color = { colorSpace: string; components: number[]; alpha?: number; hex?: string }
@@ -93,4 +94,18 @@ export function contraste(a: Color, b: Color) {
 
 export function textoSobre(c: Color) {
   return c.colorSpace === 'oklch' && c.components[0] < 0.65 ? 'white' : 'black'
+}
+
+// Clases de Tailwind de cada token, leídas de src/styles/theme.css (el archivo que
+// genera npm run tokens). Así la página enseña exactamente las clases que existen.
+
+const clasesPorVariable = new Map<string, string[]>()
+const anadir = (variable: string, clase: string) =>
+  clasesPorVariable.set(variable, [...(clasesPorVariable.get(variable) ?? []), clase])
+for (const [, variable, clase] of theme.matchAll(/: var\((--faro-[\w-]+)\); \/\* ([\w-]+) \*\//g)) anadir(variable, clase)
+for (const [, clase, variable] of theme.matchAll(/@utility ([\w-]+) \{[^}]*var\((--faro-[\w-]+)\)/g)) anadir(variable, clase)
+
+/** Las clases de Tailwind de un token, por su ruta (por ejemplo, color.background.brand). */
+export function clases(ruta: string): string[] {
+  return clasesPorVariable.get(`--faro-${ruta.replaceAll('.', '-')}`) ?? []
 }

@@ -30,18 +30,24 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
     fullWidth?: boolean
   }
 
+// Todas las clases salen de los tokens del componente (button.* en tokens/tokens.json).
+// Todas las variantes llevan borde, transparente si no se ve, para que midan lo mismo.
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800',
+  primary:
+    'border-transparent bg-button-background-primary text-button-text-primary hover:bg-button-background-primary-hover active:bg-button-background-primary-pressed',
   secondary:
-    'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 active:bg-gray-100',
-  ghost: 'bg-transparent text-blue-700 hover:bg-blue-50 active:bg-blue-100',
-  danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
+    'border-button-border-secondary bg-button-background-secondary text-button-text-secondary hover:bg-button-background-secondary-hover active:bg-button-background-secondary-pressed',
+  ghost:
+    'border-transparent bg-transparent text-button-text-ghost hover:bg-button-background-ghost-hover active:bg-button-background-ghost-pressed',
+  danger:
+    'border-transparent bg-button-background-danger text-button-text-danger hover:bg-button-background-danger-hover active:bg-button-background-danger-pressed',
 }
 
+// El alto sale del relleno de arriba y abajo más el interlineado del texto.
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-3.5 text-sm',
-  md: 'h-10 gap-2 px-5 text-sm',
-  lg: 'h-12 gap-2 px-6 text-base',
+  sm: 'gap-button-gap-sm px-button-padding-x-sm py-button-padding-y-sm text-button-typography-sm',
+  md: 'gap-button-gap-md px-button-padding-x-md py-button-padding-y-md text-button-typography-md',
+  lg: 'gap-button-gap-lg px-button-padding-x-lg py-button-padding-y-lg text-button-typography-lg',
 }
 
 const iconSizes: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
@@ -68,9 +74,9 @@ export function Button({
     <button
       type={type}
       className={[
-        'inline-flex items-center justify-center rounded-full font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
-        'disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex items-center justify-center border-width-default rounded-button-radius transition-colors',
+        'focus-visible:outline-width-focus focus-visible:outline-offset-focus focus-visible:outline-button-border-focus',
+        'disabled:pointer-events-none disabled:border-transparent disabled:bg-button-background-disabled disabled:text-button-text-disabled',
         variantClasses[variant],
         sizeClasses[size],
         fullWidth ? 'w-full' : '',

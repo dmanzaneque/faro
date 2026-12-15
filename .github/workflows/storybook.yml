@@ -26,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Falla si alguien cambió tokens/tokens.json sin regenerar los archivos de tokens.
+      - run: npm run tokens -- --check
       - run: npm run build-storybook
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

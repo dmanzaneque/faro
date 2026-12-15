@@ -12,9 +12,10 @@ El grosor de los bordes y del contorno que aparece al llegar a un elemento con l
 
 ## Semánticos
 
-Tres grosores: `default`, `strong` y `focus`. Tailwind no tiene una escala de grosores con nombre, así que cada uno crea tres clases:
+Tres grosores: `default`, `strong` y `focus`. Los tokens de grosor de cada componente (`button.border-width.focus`…) crean las mismas cuatro clases, con el nombre del componente delante. Tailwind no tiene una escala de grosores con nombre, así que cada uno crea cuatro clases:
 
 - `border-width-…`: el grosor del borde;
+- `border-t-width-…`: el grosor solo del borde de arriba (por ejemplo, la línea que separa el pie de una tarjeta);
 - `outline-width-…`: el grosor del contorno;
 - `outline-offset-…`: la separación entre el contorno y el elemento.
 

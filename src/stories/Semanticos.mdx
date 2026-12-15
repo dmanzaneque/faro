@@ -1,0 +1,43 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import {
+  BordesColor,
+  Elevaciones,
+  Espacios,
+  Fondos,
+  Grosores,
+  Iconos,
+  RadiosSemanticos,
+  Textos,
+  TipografiaSemantica,
+} from './Semanticos'
+import { TokensComponente } from './TokensComponente'
+
+{/* Esta página no guarda datos: lee tokens/tokens.json y lo dibuja. */}
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+Todos los tokens que dicen **para qué** se usa cada valor, en una sola página, y debajo los tokens de cada componente que apuntan a ellos. Cada token semántico es un alias a un primitivo (la flecha → indica a cuál) y tiene su clase de Tailwind, en violeta.
+
+Los colores se nombran con la fórmula `[category].[element].[role].[modifier].[state]`, y los de componente con la misma fórmula y el componente delante: `[component].[element].[role].[modifier].[state]`. El manual completo está en **Fundamentos/Cómo funcionan los tokens**, y cada tipo de token tiene además su propia página con sus primitivos.
+
+<Unstyled>
+  <Fondos />
+  <Textos />
+  <Iconos />
+  <BordesColor />
+  <TipografiaSemantica />
+  <Espacios />
+  <RadiosSemanticos />
+  <Grosores />
+  <Elevaciones />
+</Unstyled>
+
+## Tokens de componente
+
+Cada token de componente apunta a uno de los semánticos de arriba, nunca a un primitivo. Los componentes de `src/components/` solo usan estas clases.
+
+<Unstyled>
+  <TokensComponente />
+</Unstyled>

@@ -64,53 +64,61 @@
   --color-border-warning: var(--faro-color-border-warning); /* border-border-warning */
   --color-border-error: var(--faro-color-border-error); /* border-border-error */
   --color-border-focus: var(--faro-color-border-focus); /* outline-border-focus */
-  --color-button-background-primary: var(--faro-button-background-primary); /* bg-button-background-primary */
-  --color-button-background-primary-hover: var(--faro-button-background-primary-hover); /* bg-button-background-primary-hover */
-  --color-button-background-primary-pressed: var(--faro-button-background-primary-pressed); /* bg-button-background-primary-pressed */
-  --color-button-background-secondary: var(--faro-button-background-secondary); /* bg-button-background-secondary */
-  --color-button-background-secondary-hover: var(--faro-button-background-secondary-hover); /* bg-button-background-secondary-hover */
-  --color-button-background-secondary-pressed: var(--faro-button-background-secondary-pressed); /* bg-button-background-secondary-pressed */
-  --color-button-background-ghost-hover: var(--faro-button-background-ghost-hover); /* bg-button-background-ghost-hover */
-  --color-button-background-ghost-pressed: var(--faro-button-background-ghost-pressed); /* bg-button-background-ghost-pressed */
-  --color-button-background-danger: var(--faro-button-background-danger); /* bg-button-background-danger */
-  --color-button-background-danger-hover: var(--faro-button-background-danger-hover); /* bg-button-background-danger-hover */
-  --color-button-background-danger-pressed: var(--faro-button-background-danger-pressed); /* bg-button-background-danger-pressed */
-  --color-button-background-disabled: var(--faro-button-background-disabled); /* bg-button-background-disabled */
-  --color-button-text-primary: var(--faro-button-text-primary); /* text-button-text-primary */
-  --color-button-text-secondary: var(--faro-button-text-secondary); /* text-button-text-secondary */
-  --color-button-text-ghost: var(--faro-button-text-ghost); /* text-button-text-ghost */
-  --color-button-text-danger: var(--faro-button-text-danger); /* text-button-text-danger */
-  --color-button-text-disabled: var(--faro-button-text-disabled); /* text-button-text-disabled */
-  --color-button-border-secondary: var(--faro-button-border-secondary); /* border-button-border-secondary */
+  --color-button-background-brand: var(--faro-button-background-brand); /* bg-button-background-brand */
+  --color-button-background-brand-hover: var(--faro-button-background-brand-hover); /* bg-button-background-brand-hover */
+  --color-button-background-brand-pressed: var(--faro-button-background-brand-pressed); /* bg-button-background-brand-pressed */
+  --color-button-background-brand-subtle-hover: var(--faro-button-background-brand-subtle-hover); /* bg-button-background-brand-subtle-hover */
+  --color-button-background-brand-subtle-pressed: var(--faro-button-background-brand-subtle-pressed); /* bg-button-background-brand-subtle-pressed */
+  --color-button-background-neutral: var(--faro-button-background-neutral); /* bg-button-background-neutral */
+  --color-button-background-neutral-hover: var(--faro-button-background-neutral-hover); /* bg-button-background-neutral-hover */
+  --color-button-background-neutral-pressed: var(--faro-button-background-neutral-pressed); /* bg-button-background-neutral-pressed */
+  --color-button-background-neutral-disabled: var(--faro-button-background-neutral-disabled); /* bg-button-background-neutral-disabled */
+  --color-button-background-error: var(--faro-button-background-error); /* bg-button-background-error */
+  --color-button-background-error-hover: var(--faro-button-background-error-hover); /* bg-button-background-error-hover */
+  --color-button-background-error-pressed: var(--faro-button-background-error-pressed); /* bg-button-background-error-pressed */
+  --color-button-text-brand: var(--faro-button-text-brand); /* text-button-text-brand */
+  --color-button-text-brand-inverted: var(--faro-button-text-brand-inverted); /* text-button-text-brand-inverted */
+  --color-button-text-neutral: var(--faro-button-text-neutral); /* text-button-text-neutral */
+  --color-button-text-neutral-disabled: var(--faro-button-text-neutral-disabled); /* text-button-text-neutral-disabled */
+  --color-button-text-error-inverted: var(--faro-button-text-error-inverted); /* text-button-text-error-inverted */
+  --color-button-icon-brand: var(--faro-button-icon-brand); /* text-button-icon-brand */
+  --color-button-icon-brand-inverted: var(--faro-button-icon-brand-inverted); /* text-button-icon-brand-inverted */
+  --color-button-icon-neutral: var(--faro-button-icon-neutral); /* text-button-icon-neutral */
+  --color-button-icon-neutral-disabled: var(--faro-button-icon-neutral-disabled); /* text-button-icon-neutral-disabled */
+  --color-button-icon-error-inverted: var(--faro-button-icon-error-inverted); /* text-button-icon-error-inverted */
+  --color-button-border-neutral-strong: var(--faro-button-border-neutral-strong); /* border-button-border-neutral-strong */
   --color-button-border-focus: var(--faro-button-border-focus); /* outline-button-border-focus */
-  --color-input-background: var(--faro-input-background); /* bg-input-background */
-  --color-input-background-disabled: var(--faro-input-background-disabled); /* bg-input-background-disabled */
-  --color-input-text: var(--faro-input-text); /* text-input-text */
-  --color-input-text-placeholder: var(--faro-input-text-placeholder); /* text-input-text-placeholder */
-  --color-input-text-disabled: var(--faro-input-text-disabled); /* text-input-text-disabled */
-  --color-input-text-label: var(--faro-input-text-label); /* text-input-text-label */
-  --color-input-text-hint: var(--faro-input-text-hint); /* text-input-text-hint */
+  --color-input-background-neutral: var(--faro-input-background-neutral); /* bg-input-background-neutral */
+  --color-input-background-neutral-disabled: var(--faro-input-background-neutral-disabled); /* bg-input-background-neutral-disabled */
+  --color-input-text-neutral: var(--faro-input-text-neutral); /* text-input-text-neutral */
+  --color-input-text-neutral-subtle: var(--faro-input-text-neutral-subtle); /* text-input-text-neutral-subtle */
+  --color-input-text-neutral-disabled: var(--faro-input-text-neutral-disabled); /* text-input-text-neutral-disabled */
   --color-input-text-error: var(--faro-input-text-error); /* text-input-text-error */
-  --color-input-icon: var(--faro-input-icon); /* text-input-icon */
-  --color-input-border: var(--faro-input-border); /* border-input-border */
+  --color-input-icon-neutral-subtle: var(--faro-input-icon-neutral-subtle); /* text-input-icon-neutral-subtle */
+  --color-input-border-neutral-strong: var(--faro-input-border-neutral-strong); /* border-input-border-neutral-strong */
   --color-input-border-error: var(--faro-input-border-error); /* border-input-border-error */
   --color-input-border-focus: var(--faro-input-border-focus); /* outline-input-border-focus */
-  --color-card-background: var(--faro-card-background); /* bg-card-background */
-  --color-card-text: var(--faro-card-text); /* text-card-text */
-  --color-card-text-description: var(--faro-card-text-description); /* text-card-text-description */
-  --color-card-border: var(--faro-card-border); /* border-card-border */
-  --color-card-icon-background: var(--faro-card-icon-background); /* bg-card-icon-background */
-  --color-card-icon-color: var(--faro-card-icon-color); /* text-card-icon-color */
-  --color-badge-background-neutral: var(--faro-badge-background-neutral); /* bg-badge-background-neutral */
-  --color-badge-background-info: var(--faro-badge-background-info); /* bg-badge-background-info */
-  --color-badge-background-success: var(--faro-badge-background-success); /* bg-badge-background-success */
-  --color-badge-background-warning: var(--faro-badge-background-warning); /* bg-badge-background-warning */
-  --color-badge-background-danger: var(--faro-badge-background-danger); /* bg-badge-background-danger */
+  --color-card-background-neutral: var(--faro-card-background-neutral); /* bg-card-background-neutral */
+  --color-card-background-brand-subtle: var(--faro-card-background-brand-subtle); /* bg-card-background-brand-subtle */
+  --color-card-text-neutral: var(--faro-card-text-neutral); /* text-card-text-neutral */
+  --color-card-text-neutral-subtle: var(--faro-card-text-neutral-subtle); /* text-card-text-neutral-subtle */
+  --color-card-icon-brand: var(--faro-card-icon-brand); /* text-card-icon-brand */
+  --color-card-border-neutral: var(--faro-card-border-neutral); /* border-card-border-neutral */
+  --color-badge-background-neutral-subtle: var(--faro-badge-background-neutral-subtle); /* bg-badge-background-neutral-subtle */
+  --color-badge-background-info-subtle: var(--faro-badge-background-info-subtle); /* bg-badge-background-info-subtle */
+  --color-badge-background-success-subtle: var(--faro-badge-background-success-subtle); /* bg-badge-background-success-subtle */
+  --color-badge-background-warning-subtle: var(--faro-badge-background-warning-subtle); /* bg-badge-background-warning-subtle */
+  --color-badge-background-error-subtle: var(--faro-badge-background-error-subtle); /* bg-badge-background-error-subtle */
   --color-badge-text-neutral: var(--faro-badge-text-neutral); /* text-badge-text-neutral */
   --color-badge-text-info: var(--faro-badge-text-info); /* text-badge-text-info */
   --color-badge-text-success: var(--faro-badge-text-success); /* text-badge-text-success */
   --color-badge-text-warning: var(--faro-badge-text-warning); /* text-badge-text-warning */
-  --color-badge-text-danger: var(--faro-badge-text-danger); /* text-badge-text-danger */
+  --color-badge-text-error: var(--faro-badge-text-error); /* text-badge-text-error */
+  --color-badge-icon-neutral: var(--faro-badge-icon-neutral); /* text-badge-icon-neutral */
+  --color-badge-icon-info: var(--faro-badge-icon-info); /* text-badge-icon-info */
+  --color-badge-icon-success: var(--faro-badge-icon-success); /* text-badge-icon-success */
+  --color-badge-icon-warning: var(--faro-badge-icon-warning); /* text-badge-icon-warning */
+  --color-badge-icon-error: var(--faro-badge-icon-error); /* text-badge-icon-error */
   --color-badge-border-focus: var(--faro-badge-border-focus); /* outline-badge-border-focus */
 
   /* Estilos de texto */
@@ -194,7 +202,7 @@
   --spacing-card-gap: var(--faro-card-gap); /* gap-card-gap */
   --spacing-card-header-gap: var(--faro-card-header-gap); /* gap-card-header-gap */
   --spacing-card-header-text-gap: var(--faro-card-header-text-gap); /* gap-card-header-text-gap */
-  --spacing-card-icon-padding: var(--faro-card-icon-padding); /* p-card-icon-padding */
+  --spacing-card-icon-box-padding: var(--faro-card-icon-box-padding); /* p-card-icon-box-padding */
   --spacing-card-footer-gap: var(--faro-card-footer-gap); /* gap-card-footer-gap */
   --spacing-card-footer-padding-top: var(--faro-card-footer-padding-top); /* pt-card-footer-padding-top */
   --spacing-badge-padding-x-sm: var(--faro-badge-padding-x-sm); /* px-badge-padding-x-sm */
@@ -214,7 +222,7 @@
   --radius-button-radius: var(--faro-button-radius); /* rounded-button-radius */
   --radius-input-radius: var(--faro-input-radius); /* rounded-input-radius */
   --radius-card-radius: var(--faro-card-radius); /* rounded-card-radius */
-  --radius-card-icon-radius: var(--faro-card-icon-radius); /* rounded-card-icon-radius */
+  --radius-card-icon-box-radius: var(--faro-card-icon-box-radius); /* rounded-card-icon-box-radius */
   --radius-badge-radius: var(--faro-badge-radius); /* rounded-badge-radius */
 
   /* Sombras */
@@ -227,6 +235,10 @@
 /* Grosores de borde: Tailwind no tiene una escala con nombre, así que se crean aquí. */
 @utility border-width-default {
   border-width: var(--faro-border-width-default);
+}
+
+@utility border-t-width-default {
+  border-top-width: var(--faro-border-width-default);
 }
 
 @utility outline-width-default {
@@ -242,6 +254,10 @@
   border-width: var(--faro-border-width-strong);
 }
 
+@utility border-t-width-strong {
+  border-top-width: var(--faro-border-width-strong);
+}
+
 @utility outline-width-strong {
   outline-style: solid;
   outline-width: var(--faro-border-width-strong);
@@ -255,6 +271,10 @@
   border-width: var(--faro-border-width-focus);
 }
 
+@utility border-t-width-focus {
+  border-top-width: var(--faro-border-width-focus);
+}
+
 @utility outline-width-focus {
   outline-style: solid;
   outline-width: var(--faro-border-width-focus);
@@ -262,4 +282,106 @@
 
 @utility outline-offset-focus {
   outline-offset: var(--faro-border-width-focus);
+}
+
+@utility border-button-border-width-default {
+  border-width: var(--faro-button-border-width-default);
+}
+
+@utility border-t-button-border-width-default {
+  border-top-width: var(--faro-button-border-width-default);
+}
+
+@utility outline-button-border-width-default {
+  outline-style: solid;
+  outline-width: var(--faro-button-border-width-default);
+}
+
+@utility outline-offset-button-border-width-default {
+  outline-offset: var(--faro-button-border-width-default);
+}
+
+@utility border-button-border-width-focus {
+  border-width: var(--faro-button-border-width-focus);
+}
+
+@utility border-t-button-border-width-focus {
+  border-top-width: var(--faro-button-border-width-focus);
+}
+
+@utility outline-button-border-width-focus {
+  outline-style: solid;
+  outline-width: var(--faro-button-border-width-focus);
+}
+
+@utility outline-offset-button-border-width-focus {
+  outline-offset: var(--faro-button-border-width-focus);
+}
+
+@utility border-input-border-width-default {
+  border-width: var(--faro-input-border-width-default);
+}
+
+@utility border-t-input-border-width-default {
+  border-top-width: var(--faro-input-border-width-default);
+}
+
+@utility outline-input-border-width-default {
+  outline-style: solid;
+  outline-width: var(--faro-input-border-width-default);
+}
+
+@utility outline-offset-input-border-width-default {
+  outline-offset: var(--faro-input-border-width-default);
+}
+
+@utility border-input-border-width-focus {
+  border-width: var(--faro-input-border-width-focus);
+}
+
+@utility border-t-input-border-width-focus {
+  border-top-width: var(--faro-input-border-width-focus);
+}
+
+@utility outline-input-border-width-focus {
+  outline-style: solid;
+  outline-width: var(--faro-input-border-width-focus);
+}
+
+@utility outline-offset-input-border-width-focus {
+  outline-offset: var(--faro-input-border-width-focus);
+}
+
+@utility border-card-border-width-default {
+  border-width: var(--faro-card-border-width-default);
+}
+
+@utility border-t-card-border-width-default {
+  border-top-width: var(--faro-card-border-width-default);
+}
+
+@utility outline-card-border-width-default {
+  outline-style: solid;
+  outline-width: var(--faro-card-border-width-default);
+}
+
+@utility outline-offset-card-border-width-default {
+  outline-offset: var(--faro-card-border-width-default);
+}
+
+@utility border-badge-border-width-focus {
+  border-width: var(--faro-badge-border-width-focus);
+}
+
+@utility border-t-badge-border-width-focus {
+  border-top-width: var(--faro-badge-border-width-focus);
+}
+
+@utility outline-badge-border-width-focus {
+  outline-style: solid;
+  outline-width: var(--faro-badge-border-width-focus);
+}
+
+@utility outline-offset-badge-border-width-focus {
+  outline-offset: var(--faro-badge-border-width-focus);
 }

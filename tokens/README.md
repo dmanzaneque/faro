@@ -14,7 +14,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 | --- | --- | --- | --- |
 | **primitive** | Los valores de verdad: cada color, cada medida y cada tamaño de letra disponible. No dicen para qué sirven. | `color.blue.600`, `spacing.200`, `radius.pill` | Nada: es el único nivel con valores escritos a mano. |
 | **semantic** | Para qué se usa cada valor. Es el nivel que usan las pantallas. | `color.background.brand`, `space.sm`, `radius.full` | Solo a **primitive**. |
-| **component** | Las decisiones de un componente concreto. | `button.background.primary.hover` | Solo a **semantic**. |
+| **component** | Las decisiones de un componente concreto. | `button.background.brand.hover` | Solo a **semantic**. |
 
 **La regla de oro:** cada nivel solo apunta al de justo debajo, y siempre con un alias (una referencia al nombre de otro token, explicada en la sección 3).
 
@@ -23,7 +23,7 @@ Los tokens se ordenan en tres niveles, de abajo arriba:
 - Un component nunca apunta directamente a un primitive ni lleva un valor escrito a mano. Si le falta un semantic, se crea primero el semantic.
 
 ```
-component   button.background.primary.hover
+component   button.background.brand.hover
                │  apunta a
 semantic    color.background.brand.hover
                │  apunta a
@@ -44,9 +44,9 @@ Los tokens de color del nivel semantic siguen siempre esta fórmula, en este ord
 | --- | --- | --- | --- |
 | **category** | El tipo de token. | `color` | Sí |
 | **element** | Qué se pinta. | `background` (fondo), `text` (texto), `icon` (icono), `border` (borde) | Sí |
-| **role** | Qué significa. | `neutral`, `brand` (marca), `info`, `success` (todo bien), `warning` (aviso), `error`, `focus` (elemento seleccionado con el teclado) | Sí |
+| **role** | Qué significa. | `neutral`, `brand` (marca), `info`, `success` (todo bien), `warning` (aviso), `error` | Sí, salvo en `color.border.focus` |
 | **modifier** | Una variante más suave, más fuerte o para fondo oscuro. | `subtle` (más suave), `strong` (más fuerte), `inverted` (para usar sobre un fondo oscuro o de color) | No |
-| **state** | Cómo reacciona a la persona. | `hover` (ratón encima), `pressed` (pulsado), `disabled` (desactivado) | No |
+| **state** | Cómo reacciona a la persona. | `hover` (ratón encima), `pressed` (pulsado), `disabled` (desactivado), `focus` (elemento al que se ha llegado con la tecla Tab) | No |
 
 Las partes que no hacen falta se omiten, pero el orden nunca cambia:
 
@@ -56,7 +56,9 @@ Las partes que no hacen falta se omiten, pero el orden nunca cambia:
 | `color.background.neutral.subtle` | color | background | neutral | subtle | |
 | `color.background.neutral.hover` | color | background | neutral | | hover |
 | `color.text.brand.inverted` | color | text | brand | inverted | |
-| `color.border.focus` | color | border | focus | | |
+| `color.border.focus` | color | border | | | focus |
+
+`focus` es un **estado**, no un rol. `color.border.focus` es la única excepción a la fórmula: se salta el rol porque el contorno del foco es igual en todos los elementos, sea cual sea su significado.
 
 Antes de crear un color nuevo:
 
@@ -73,18 +75,28 @@ Otras reglas de nombre, para todos los tokens:
 
 ### Cómo se nombra un token de componente
 
-Los tokens de componente siguen la fórmula:
+Los tokens de componente usan **la misma fórmula que los semantic**, con el nombre del componente delante en lugar de `color`:
 
 ```
-[component].[element].[variant].[size o state]
+[component].[element].[role].[modifier].[state]
 ```
 
 - **component**: el componente, en minúsculas: `button`, `input`, `card`, `badge`.
-- **element**: la parte que se pinta o se mide. Por ejemplo `background`, `text`, `border`, `radius`, `padding-x`, `padding-y`, `gap` o `typography`.
-- **variant**: el valor de la prop `variant` del componente, si cambia con ella: `primary`, `secondary`, `danger`… Así la clase se lee igual que la prop.
-- **size o state**: la talla de la prop `size` (`sm`, `md`, `lg`) o el estado (`hover`, `pressed`, `disabled`, `focus`), si hace falta.
+- **element**: la parte que se pinta o se mide. En los colores es `background`, `text`, `icon` o `border`, como en los semantic. En las medidas es `border-width`, `radius`, `padding-x`, `padding-y`, `gap`, `typography`…
+- **role**, **modifier** y **state**: los mismos valores que en los semantic (`brand`, `neutral`, `error`…; `subtle`, `strong`, `inverted`; `hover`, `pressed`, `disabled`, `focus`).
+- Las medidas que cambian con la prop `size` terminan en la talla: `sm`, `md`, `lg`.
 
-Ejemplos: `button.background.primary.hover`, `button.padding-x.sm`, `input.border.error` o `card.radius`.
+Así el token de componente se lee igual que el semantic al que apunta: `button.background.brand.hover` → `color.background.brand.hover`.
+
+El nombre dice **qué significa** el color, no qué variante lo usa. El botón `variant="primary"` usa `button.background.brand` y `button.text.brand.inverted`; el `variant="danger"`, `button.background.error`.
+
+**Cada color de icono tiene su token** (`button.icon.brand.inverted`, `card.icon.brand`…), aunque hoy valga lo mismo que el del texto. Así los iconos se pueden cambiar sin tocar el texto.
+
+**Cada componente con borde o contorno tiene sus grosores** (`button.border-width.default`, `button.border-width.focus`…), en lugar de usar los semantic directamente.
+
+Si un componente tiene partes, la parte va detrás del componente: `card.icon-box.radius`, `card.footer.gap`, `input.label.typography`.
+
+Ejemplos: `button.background.brand.hover`, `button.padding-x.sm`, `input.border.error`, `badge.background.success.subtle` o `card.radius`.
 
 Los estilos de texto de un componente son un grupo con `font-size`, `line-height` y `font-weight`, cada uno con un alias al estilo semantic que usa (`button.typography.sm` → `typography.label`).
 
@@ -147,10 +159,10 @@ Un trozo de cada nivel, para ver cómo encajan (los valores son de ejemplo):
   "button": {
     "background": {
       "$type": "color",
-      "primary": {
+      "brand": {
         "$root": {
           "$value": "{color.background.brand}",
-          "$description": "Fondo del botón principal."
+          "$description": "Fondo del botón principal (variant=\"primary\")."
         }
       }
     }
@@ -183,8 +195,9 @@ Este comando genera tres archivos, que **no se editan a mano**:
 | `typography.heading` | `text-heading` |
 | `space.md` | `p-space-md`, `gap-space-md`… |
 | `radius.md` | `rounded-radius-md` |
-| `border-width.default` | `border-width-default` |
+| `border-width.default` | `border-width-default`, `border-t-width-default`, `outline-width-default`, `outline-offset-default` |
 | `elevation.md` | `shadow-elevation-md` |
+| `button.background.brand.hover` | `bg-button-background-brand-hover` |
 | `button.padding-x.sm` | `px-button-padding-x-sm` |
 
 El comando se niega a generar los archivos si algún token no tiene `$description`, si un alias apunta a un token que no existe o si una clase se llamaría igual que una que ya trae Tailwind. Tampoco cambia ninguna escala de Tailwind: `p-4` o `rounded-lg` siguen valiendo lo mismo.
@@ -201,7 +214,7 @@ Esta comprobación también se ejecuta en GitHub cada vez que se publica Storybo
 
 - [ ] Está en el nivel correcto: primitive, semantic o component.
 - [ ] Apunta solo al nivel de justo debajo, con un alias `{…}`. Si es primitive, tiene un valor y no un alias.
-- [ ] Si es de color, su nombre sigue `[category].[element].[role].[modifier].[state]` con los valores de la tabla.
+- [ ] Si es de color, su nombre sigue `[category].[element].[role].[modifier].[state]` con los valores de la tabla. Si es de componente, `[component].[element].[role].[modifier].[state]`.
 - [ ] Tiene `$value` y `$description`, y su `$type` está en el grupo.
 - [ ] No contradice ningún ADR de `docs/adr/`. Si lo hace, primero se escribe un ADR nuevo.
 - [ ] Se ha ejecutado `npm run tokens` y los archivos generados van en la misma PR.

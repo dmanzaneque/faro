@@ -12,6 +12,7 @@ const preview: Preview = {
           'Fundamentos',
           [
             'Cómo funcionan los tokens',
+            'Semánticos',
             'Colores',
             'Tipografía',
             'Espaciado',

@@ -6,10 +6,11 @@
 | **Fecha** | 15 de diciembre de 2026 |
 | **Autora** | [@dmanzaneque](https://github.com/dmanzaneque) |
 | **Concreta** | [ADR-001 · Alcance y principios](001-alcance.md) y [ADR-002 · Tokens: origen, estructura y marca](002-tokens.md) |
+| **Matizado por** | [ADR-004 · Tokens de componente: nombre por rol, iconos y grosores](004-tokens-de-componente.md), que sustituye el punto 3 y cambia los puntos 2, 4 y 6 |
 
 ## Estado
 
-**Aceptado.** Decide cómo llegan los tokens de `tokens/tokens.json` al código y a los componentes. ADR-002 lo dejaba pendiente («cómo se genera `@theme` a partir de `tokens.json`»).
+**Aceptado, con cambios de ADR-004.** Los nombres de los tokens de componente (punto 3) ya no siguen la variante sino el rol; los grosores de borde crean cuatro clases (punto 2); los componentes usan sus propios grosores (punto 4); y la línea del pie de Card ya es un token (punto 6). Decide cómo llegan los tokens de `tokens/tokens.json` al código y a los componentes. ADR-002 lo dejaba pendiente («cómo se genera `@theme` a partir de `tokens.json`»).
 
 ## Contexto
 

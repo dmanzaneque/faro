@@ -175,13 +175,15 @@ for (const t of todos) {
       lineasTheme.push(['spacing', `--spacing-${nom}: var(${v});`, `${u}-${nom}`])
       clases = [`${u}-${nom}`]
     } else if (grupo === 'border-width') {
-      // Tailwind no tiene una escala de grosores con nombre: se crean tres clases.
+      // Tailwind no tiene una escala de grosores con nombre: se crean cuatro clases
+      // (borde, borde de arriba, contorno y separación del contorno).
       const sufijo = nom.replace(/^border-width-/, 'width-')
-      clases = [`border-${sufijo}`, `outline-${sufijo}`, `outline-offset-${sufijo.replace(/^width-/, '')}`]
+      clases = [`border-${sufijo}`, `border-t-${sufijo}`, `outline-${sufijo}`, `outline-offset-${sufijo.replace(/^width-/, '')}`]
       utilidades.push(
         `@utility ${clases[0]} {\n  border-width: var(${v});\n}`,
-        `@utility ${clases[1]} {\n  outline-style: solid;\n  outline-width: var(${v});\n}`,
-        `@utility ${clases[2]} {\n  outline-offset: var(${v});\n}`,
+        `@utility ${clases[1]} {\n  border-top-width: var(${v});\n}`,
+        `@utility ${clases[2]} {\n  outline-style: solid;\n  outline-width: var(${v});\n}`,
+        `@utility ${clases[3]} {\n  outline-offset: var(${v});\n}`,
       )
     } else fallar([`${t.ruta}: no sé a qué clase de Tailwind convertir una medida de ${grupo}.`])
   } else fallar([`${t.ruta}: no sé a qué clase de Tailwind convertir el tipo ${tipo}.`])
